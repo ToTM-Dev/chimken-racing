@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://d24yqx0hcn416"]
+
+[ext_resource type="PackedScene" uid="uid://7k5ofaoi0308" path="res://assets/Arbre/Arbre.glb" id="3_jq5h8"]
+[ext_resource type="PackedScene" uid="uid://b6w0es8cyky2c" path="res://Maps/test_map/test_map.glb" id="3_vi5wf"]
+[ext_resource type="Texture2D" uid="uid://c274f4bpru1s1" path="res://Maps/test_map/damier-carreaux-marbre-pierre-bleue.jpg" id="4_7okv3"]
+[ext_resource type="PackedScene" uid="uid://b5gk30vplfxdy" path="res://ITEMS/basic_item.tscn" id="4_r6dpp"]
+[ext_resource type="PackedScene" uid="uid://c7quc1sb14gqv" path="res://Maps/test_map/Road.glb" id="5_wwoe7"]
+[ext_resource type="PackedScene" uid="uid://1xe3tmhji4ay" path="res://Cars/base_car.tscn" id="6_vi5wf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtqlw"]
+sky_top_color = Color(0.20965216, 0.4233227, 0.8407788, 1)
+sky_horizon_color = Color(0.5160895, 0.5783366, 0.6673712, 1)
+ground_bottom_color = Color(0.096189044, 0.1315068, 0.07018923, 1)
+ground_horizon_color = Color(0.5160895, 0.5783366, 0.6673712, 1)
+
+[sub_resource type="Sky" id="Sky_rnapq"]
+sky_material = SubResource("ProceduralSkyMaterial_rtqlw")
+
+[sub_resource type="Environment" id="Environment_1p2cn"]
+background_mode = 2
+sky = SubResource("Sky_rnapq")
+tonemap_mode = 2
+ssao_radius = 16.0
+ssao_intensity = 10.16
+fog_mode = 1
+fog_light_color = Color(0.63, 0.51576, 0.4284, 1)
+fog_sun_scatter = 0.13
+fog_density = 0.5729
+fog_aerial_perspective = 0.523
+fog_depth_curve = 1.6245052
+adjustment_enabled = true
+adjustment_saturation = 1.17
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcy3l"]
+albedo_color = Color(0.8257123, 0.4030884, 0.8118152, 1)
+albedo_texture = ExtResource("4_7okv3")
+uv1_scale = Vector3(20, 20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d44l0"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Map" type="Node3D" unique_id=171791333]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1958695775]
+transform = Transform3D(-0.95448506, 0.0017027557, 0.29825413, 0.2517869, 0.54063755, 0.8026921, -0.15988049, 0.8412541, -0.5164592, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=399901239]
+environment = SubResource("Environment_1p2cn")
+
+[node name="Arbres" type="Node3D" parent="." unique_id=535304256]
+
+[node name="Arbre" parent="Arbres" unique_id=239200804 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.204254, 5.5022154, 88.954605)
+
+[node name="Arbre2" parent="Arbres" unique_id=1216504776 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.144648, 5.5022154, 78.43022)
+
+[node name="Arbre3" parent="Arbres" unique_id=303588938 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.459393, 5.502219, 75.67363)
+
+[node name="Arbre4" parent="Arbres" unique_id=1069909048 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(0.7941859, 0, 0.6076749, 0, 1, 0, -0.6076749, 0, 0.7941859, -8.150348, 5.5022154, 167.80591)
+
+[node name="Arbre5" parent="Arbres" unique_id=1562626354 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(0.7941859, 0, 0.6076749, 0, 1, 0, -0.6076749, 0, 0.7941859, -23.234457, 5.5022154, 166.0958)
+
+[node name="Arbre6" parent="Arbres" unique_id=439381420 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(0.7941859, 0, 0.6076749, 0, 1, 0, -0.6076749, 0, 0.7941859, -16.42349, 5.502219, 157.41339)
+
+[node name="Arbre7" parent="Arbres" unique_id=1516912360 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(0.90279317, 0, -0.43007502, 0, 1, 0, 0.43007502, 0, 0.90279317, -15.979698, 5.5022154, 266.91083)
+
+[node name="Arbre8" parent="Arbres" unique_id=1343411852 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(0.90279317, 0, -0.43007502, 0, 1, 0, 0.43007502, 0, 0.90279317, -21.330343, 5.5022154, 252.70432)
+
+[node name="Arbre9" parent="Arbres" unique_id=1529035420 instance=ExtResource("3_jq5h8")]
+transform = Transform3D(0.90279317, 0, -0.43007502, 0, 1, 0, 0.43007502, 0, 0.90279317, -10.498226, 5.502219, 254.81114)
+
+[node name="Items" type="Node3D" parent="." unique_id=744286182]
+
+[node name="BasicItem" parent="Items" unique_id=1430422570 instance=ExtResource("4_r6dpp")]
+transform = Transform3D(-0.46327874, 0.27619863, -0.8420674, -0.40381753, 0.77999544, 0.47801632, 0.7888569, 0.5614953, -0.24983121, -9.301732, 2.6893716, 53.39498)
+offset = 0.5
+heigth_speed = 0.002
+rotation_speed = 1.0
+initial_y_position = 2.19
+
+[node name="BasicItem2" parent="Items" unique_id=1820447753 instance=ExtResource("4_r6dpp")]
+transform = Transform3D(0.025418311, 0.19611494, 0.98024654, 0.022056267, 0.9801965, -0.19669183, -0.99942946, 0.026618935, 0.020588411, -7.113837, 2.6893716, 53.39498)
+offset = 0.5
+heigth_speed = 0.002
+rotation_speed = 1.0
+initial_y_position = 2.19
+
+[node name="BasicItem3" parent="Items" unique_id=1835638580 instance=ExtResource("4_r6dpp")]
+transform = Transform3D(-0.6834807, 0.033313837, 0.7292023, 0.1618224, 0.980999, 0.106846794, -0.7118002, 0.19102506, -0.67589927, -4.6949286, 2.7215288, 53.39498)
+offset = 0.5
+heigth_speed = 0.002
+rotation_speed = 1.0
+initial_y_position = 2.222157
+
+[node name="BasicItem4" parent="Items" unique_id=1971369657 instance=ExtResource("4_r6dpp")]
+transform = Transform3D(0.70926255, 0.5624646, -0.42492768, -0.63217443, 0.77421045, -0.030358387, 0.3119165, 0.29015303, 0.904718, -2.5070333, 2.7215288, 53.39498)
+offset = 0.5
+heigth_speed = 0.002
+rotation_speed = 1.0
+initial_y_position = 2.222157
+
+[node name="BasicItem5" parent="Items" unique_id=494226463 instance=ExtResource("4_r6dpp")]
+transform = Transform3D(0.80113244, 0.496315, 0.33443147, -0.4172662, 0.8637777, -0.28237796, -0.42903307, 0.08666666, 0.89911693, 0.15372705, 2.525314, 53.39498)
+offset = 0.5
+heigth_speed = 0.002
+rotation_speed = 1.0
+initial_y_position = 2.0259423
+
+[node name="BasicItem6" parent="Items" unique_id=939877612 instance=ExtResource("4_r6dpp")]
+transform = Transform3D(-0.83482355, 0.13994868, -0.5324266, -0.19365479, 0.83065355, 0.5219958, 0.51532143, 0.5388773, -0.666364, 2.3416224, 2.525314, 53.39498)
+offset = 0.5
+heigth_speed = 0.002
+rotation_speed = 1.0
+initial_y_position = 2.0259423
+
+[node name="test_map" parent="." unique_id=621952060 instance=ExtResource("3_vi5wf")]
+
+[node name="Plane" parent="test_map" index="0" unique_id=385165882]
+surface_material_override/0 = SubResource("StandardMaterial3D_gcy3l")
+surface_material_override/1 = SubResource("StandardMaterial3D_d44l0")
+
+[node name="Road" parent="." unique_id=747202001 instance=ExtResource("5_wwoe7")]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=971359372]
+transform = Transform3D(1, 0, 0, 0, 0.9602548, 0.27912492, 0, -0.27912492, 0.9602548, 86.23632, 12.504009, 33.610012)
+use_collision = true
+size = Vector3(10, 1, 95.538574)
+
+[node name="Car" parent="." unique_id=1307596595 instance=ExtResource("6_vi5wf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.93381, 0.8324485, -12.559017)
+tire_turn_speed = 1.0
+tire_max_turn_degrees = 15.0
+
+[editable path="test_map"]

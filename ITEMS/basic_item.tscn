@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b5gk30vplfxdy"]
+
+[ext_resource type="Script" uid="uid://7lkxrbv4xo8y" path="res://ITEMS/basic_item.gd" id="1_dbdm0"]
+
+[node name="BasicItem" type="Node3D" unique_id=1430422570]
+script = ExtResource("1_dbdm0")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1026460077]

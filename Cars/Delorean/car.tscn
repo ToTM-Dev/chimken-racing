@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://djlxojx64bs13"]
+
+[ext_resource type="PackedScene" uid="uid://1xe3tmhji4ay" path="res://Cars/base_car.tscn" id="1_5yujh"]
+[ext_resource type="PackedScene" uid="uid://dyfvab3c6374i" path="res://Cars/Delorean/delorean.glb" id="2_yxayw"]
+
+[sub_resource type="Curve" id="Curve_rslf4"]
+_data = [Vector2(0, 0.31858408), 0.0, 0.0, 0, 0, Vector2(0.5050505, 0.815126), 0.72458667, 0.72458667, 0, 0, Vector2(0.75084174, 0.058823466), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_yxayw"]
+_limits = [0.0, 1.0, -1.0, 1.0]
+_data = [Vector2(-0.64983165, 0), 0.0, 0.0, 0, 0, Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.993266, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rslf4"]
+size = Vector3(2.4530563, 0.6401367, 4.1759033)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptmmi"]
+size = Vector3(2.016899, 1.0240479, 2.7805557)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e6c6i"]
+radius = 0.81396484
+height = 4.0341797
+
+[node name="Car" unique_id=1307596595 instance=ExtResource("1_5yujh")]
+gravity_scale = 8.0
+max_speed = 185.0
+accel_curve = SubResource("Curve_rslf4")
+tire_max_turn_degrees = 10.0
+turn_input_curve = SubResource("Curve_yxayw")
+max_tilt_angle = 15.0
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1590560450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15693164, 0.086)
+shape = SubResource("BoxShape3D_rslf4")
+
+[node name="CollisionShape3D2" parent="." index="2" unique_id=1734063866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011936188, 0.010732919, 0.79390395)
+shape = SubResource("BoxShape3D_ptmmi")
+
+[node name="CollisionShape3D3" parent="." index="3" unique_id=1418676173]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.28545213, 0.1546402)
+shape = SubResource("CapsuleShape3D_e6c6i")
+
+[node name="CSGBox3D" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="0" unique_id=1627202713]
+visible = false
+
+[node name="CSGBox3D3" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="1" unique_id=1448331476]
+visible = false
+
+[node name="CSGBox3D2" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="2" unique_id=1046380320]
+visible = false
+
+[node name="WheelFL" parent="." index="5" unique_id=333407906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.3337316, -1.155115)
+spring_strength = 500.0
+spring_damping = 10.0
+rest_dist = 0.1
+wheel_radius = 0.55
+z_brake_traction = 0.3
+handbreak_x_traction = 0.2
+slipping_x_traction = 1.0
+
+[node name="WheelFR" parent="." index="6" unique_id=1360469805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.3337316, -1.155115)
+spring_strength = 500.0
+spring_damping = 10.0
+rest_dist = 0.1
+wheel_radius = 0.55
+z_brake_traction = 0.3
+handbreak_x_traction = 0.2
+slipping_x_traction = 1.0
+
+[node name="WheelRL" parent="." index="7" unique_id=39870112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.3837316, 1.2646073)
+spring_strength = 500.0
+spring_damping = 10.0
+rest_dist = 0.1
+wheel_radius = 0.55
+z_brake_traction = 0.3
+slipping_x_traction = 1.0
+
+[node name="WheelRR" parent="." index="8" unique_id=2103998039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.3837316, 1.2646073)
+spring_strength = 500.0
+spring_damping = 10.0
+rest_dist = 0.1
+wheel_radius = 0.55
+z_brake_traction = 0.3
+slipping_x_traction = 1.0
+
+[node name="CameraPivot" parent="." index="10" unique_id=770143845]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="Camera3D" parent="CameraPivot" index="0" unique_id=652182506]
+transform = Transform3D(0.9993284, 0.0076186555, -0.035842955, 0, 0.9781476, 0.2079117, 0.036643706, -0.20777206, 0.97749066, -1.2242308, 2.449982, 5.7839622)
+
+[node name="delorean" parent="." index="13" unique_id=1619893078 instance=ExtResource("2_yxayw")]
