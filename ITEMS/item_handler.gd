@@ -4,7 +4,7 @@ var parent : RaycastCar
 
 var nitro_enabled_time : float  = 0.3
 var nitro_time         : float = 10
-var nitro_power        : int   = 3
+var nitro_power        : int   = 2
 
 
 func _ready() -> void:
@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		var forward_dir : Vector3 = -parent.global_basis.z.normalized()
 		var accel_force    : Vector3 = forward_dir * 50
 		if  !parent.grounded:
-			accel_force *= 0.2
+			accel_force *= 0.1
 		parent.apply_central_impulse(accel_force)
 		nitro_time += delta
 	else:

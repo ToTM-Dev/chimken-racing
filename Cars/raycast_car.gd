@@ -129,7 +129,7 @@ func  _physics_process(_delta: float) -> void:
 	if linear_velocity.length() > max_speed:
 		
 		var new_length : float = lerp(linear_velocity.length(),max_speed,_delta * 4)
-		new_length = clampf(new_length, -max_speed * 1.5, max_speed * 1.5)
+		new_length = clampf(new_length, -max_speed * 1.3, max_speed * 1.3)
 		linear_velocity = linear_velocity.normalized() * new_length
 
 	if Input.is_action_pressed("reset_car") or global_position.y<-100:
