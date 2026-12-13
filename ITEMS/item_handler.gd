@@ -4,7 +4,7 @@ var parent : RaycastCar
 
 var nitro_enabled_time : float  = 0.3
 var nitro_time         : float = 10
-var nitro_power        : int   = 4
+var nitro_power        : int   = 3
 
 
 func _ready() -> void:

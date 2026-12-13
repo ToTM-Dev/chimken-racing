@@ -6,7 +6,7 @@ var speeds : float = 0
 var t : float = 0
 
 var cameras : Array[Camera3D]
-var active_camera = 0
+var active_camera = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +16,8 @@ func _ready() -> void:
 	for i in get_children():
 		if i is Camera3D:
 			cameras.append(i)
+	
+	cameras[active_camera].current = true
 	
 	#process_mode = Node.PROCESS_MODE_ALWAYS
 	#parent.process_mode = Node.PROCESS_MODE_DISABLED
