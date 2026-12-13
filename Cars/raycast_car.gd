@@ -15,6 +15,8 @@ class_name RaycastCar
 @onready var gravity              : float             = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var total_wheels         : float             = wheels.size()
 
+var initial_pos                   : Vector3 = Vector3.ZERO
+var initial_rot                   : Vector3 = Vector3.ZERO
 var motor_input                   : float = 0
 var speed                         : float = 0.0
 var hand_break                    : bool  = false
@@ -27,6 +29,9 @@ var controller_connected          : bool  = false
 func _ready() -> void:
 	if Input.get_connected_joypads().size() > 0:
 		controller_connected = true
+	initial_pos = global_position
+	initial_rot = global_rotation
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	
@@ -41,6 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		is_braking = true
 	if event.is_action_released("brake"):
 		is_braking = false
+	
+
 	
 
 func _basic_steering_rotation(wheel : RaycastWheel, delta : float) -> void:
@@ -70,7 +77,7 @@ func  _physics_process(_delta: float) -> void:
 	
 	speed = linear_velocity.dot(-global_basis.z.normalized())
 	
-	motor_input = Input.get_axis("brake","accelerate")
+	motor_input = Input.get_axis("decelerate","accelerate")
 	
 	if speed>=2:
 		motor_input = max(motor_input, 0)
@@ -125,8 +132,15 @@ func  _physics_process(_delta: float) -> void:
 		new_length = clampf(new_length, -max_speed * 1.5, max_speed * 1.5)
 		linear_velocity = linear_velocity.normalized() * new_length
 
-	if Input.is_action_pressed("reset_car") and linear_velocity.length()<1 and global_basis.y.y < 0.1:
+	if Input.is_action_pressed("reset_car"):
+		linear_velocity  = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
 		global_rotation = Vector3.ZERO
+	if global_position.y<-100:
+		linear_velocity  = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
+		global_position  = initial_pos
+		global_rotation  = initial_rot
 
 func _get_point_velocity(point:Vector3) -> Vector3:
 	return linear_velocity + angular_velocity.cross(point - to_global(center_of_mass))

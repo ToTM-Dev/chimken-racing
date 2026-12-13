@@ -2,25 +2,36 @@ extends Node3D
 
 var parent : RaycastCar
 var offset : float = 0
-
 var speeds : float = 0
-
 var t : float = 0
+
+var cameras : Array[Camera3D]
+var active_camera = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	parent = get_parent()
 	top_level = true
 	
+	for i in get_children():
+		if i is Camera3D:
+			cameras.append(i)
+	
 	#process_mode = Node.PROCESS_MODE_ALWAYS
 	#parent.process_mode = Node.PROCESS_MODE_DISABLED
-	
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("change_camera"):
+		active_camera += 1
+		active_camera %= cameras.size()
+		cameras[active_camera].current = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
-	var camera_input : Vector2 = Input.get_vector("camera_right","camera_left","camera_up","camera_down") * PI/12
+	var camera_input : Vector2 = Input.get_vector("camera_right","camera_left","camera_up","camera_down") * PI/10
 	
 	position = parent.position
 	global_rotation.z = lerp_angle(global_rotation.z, 0, 4 * _delta)
@@ -28,13 +39,13 @@ func _process(_delta: float) -> void:
 	
 	
 	if parent.turn_input:
-		offset = move_toward(offset, parent.turn_input * 0.55, 5 * parent.tire_turn_speed * _delta) * 0.75 + camera_input.x
+		offset = move_toward(offset, parent.turn_input * 0.75, 5 * parent.tire_turn_speed * _delta) * 0.75 + camera_input.x
 	else :
-		offset = move_toward(offset, parent.turn_input * 0.5, 2 * parent.tire_turn_speed * _delta) * 0.75 + camera_input.x
+		offset = move_toward(offset, parent.turn_input * 0.75, 2 * parent.tire_turn_speed * _delta) * 0.75 + camera_input.x
 	
 	
 	
-	if speeds >= -20 and !Input.is_action_pressed("look backward"):
+	if !Input.is_action_pressed("look backward"):
 		global_rotation.y = lerp_angle(global_rotation.y, parent.global_rotation.y + offset, 4 *_delta)
 	else:
 		global_rotation.y = lerp_angle(global_rotation.y, parent.global_rotation.y + PI - offset, 4 *_delta)

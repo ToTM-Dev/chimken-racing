@@ -19,9 +19,9 @@ sky_material = SubResource("ProceduralSkyMaterial_rtqlw")
 [sub_resource type="Environment" id="Environment_1p2cn"]
 background_mode = 2
 sky = SubResource("Sky_rnapq")
+ambient_light_source = 3
+reflected_light_source = 2
 tonemap_mode = 2
-ssao_radius = 16.0
-ssao_intensity = 10.16
 fog_mode = 1
 fog_light_color = Color(0.63, 0.51576, 0.4284, 1)
 fog_sun_scatter = 0.13
@@ -29,13 +29,6 @@ fog_density = 0.5729
 fog_aerial_perspective = 0.523
 fog_depth_curve = 1.6245052
 adjustment_saturation = 1.17
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxfff"]
-albedo_texture = ExtResource("1_rtqlw")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnapq"]
-albedo_texture = ExtResource("1_rtqlw")
-uv1_scale = Vector3(3, 3, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_elgv7"]
 render_priority = 1
@@ -60,9 +53,16 @@ material = SubResource("StandardMaterial3D_13il8")
 text = "←"
 font_size = 64
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnapq"]
+albedo_texture = ExtResource("1_rtqlw")
+uv1_scale = Vector3(3, 3, 3)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1p2cn"]
 albedo_texture = ExtResource("1_rtqlw")
 uv1_scale = Vector3(3, 9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xxfff"]
+albedo_texture = ExtResource("1_rtqlw")
 
 [node name="Map" type="Node3D" unique_id=171791333]
 
@@ -75,47 +75,8 @@ environment = SubResource("Environment_1p2cn")
 
 [node name="terrain_map_1" parent="." unique_id=1749012263 instance=ExtResource("4_5ua26")]
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=1545904755]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.80063, -0.5, 0)
-use_collision = true
-size = Vector3(506.39874, 1, 1000)
-material = SubResource("StandardMaterial3D_xxfff")
-
-[node name="Platform" type="CSGBox3D" parent="." unique_id=2030212358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 15, 0)
-use_collision = true
-size = Vector3(30, 30, 30)
-material = SubResource("StandardMaterial3D_rnapq")
-
-[node name="Platform2" type="CSGBox3D" parent="." unique_id=226759985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85, 25, -145)
-use_collision = true
-size = Vector3(120, 30, 120)
-material = SubResource("StandardMaterial3D_rnapq")
-
-[node name="Platform3" type="CSGBox3D" parent="." unique_id=523839010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -306, 63, -145)
-use_collision = true
-size = Vector3(120, 30, 120)
-material = SubResource("StandardMaterial3D_rnapq")
-
-[node name="Platform4" type="CSGBox3D" parent="." unique_id=859695508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -306, 63, 30)
-use_collision = true
-size = Vector3(120, 30, 120)
-material = SubResource("StandardMaterial3D_rnapq")
-
-[node name="Platform5" type="CSGBox3D" parent="." unique_id=1900167394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -187.44379, 199.90771, -163.56113)
-use_collision = true
-size = Vector3(120, 30, 120)
-material = SubResource("StandardMaterial3D_rnapq")
-
-[node name="Platform6" type="CSGBox3D" parent="." unique_id=920944821]
-transform = Transform3D(1, 0, 0, 0, 0.8807725, 0.47353974, 0, -0.47353974, 0.8807725, -187.05313, 197.1384, 270.4292)
-use_collision = true
-size = Vector3(120, 30, 120)
-material = SubResource("StandardMaterial3D_rnapq")
+[node name="Road" parent="." unique_id=1783974817 instance=ExtResource("7_0xht4")]
+transform = Transform3D(-0.6069897, 0, 0.7947097, 0, 1, 0, -0.7947097, 0, -0.6069897, 181.5153, 255.46152, -285.03485)
 
 [node name="Arbres" type="Node3D" parent="." unique_id=535304256]
 
@@ -239,6 +200,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -298.1339, 83.50221, 28.55794
 [node name="Arbre40" parent="Arbres" unique_id=1502278309 instance=ExtResource("3_1p2cn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -326.888, 83.50221, 49.146744)
 
+[node name="Arbre41" parent="Arbres" unique_id=2105593624 instance=ExtResource("3_1p2cn")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -8.302285, 171.75931, 178.13957)
+
 [node name="Items" type="Node3D" parent="." unique_id=744286182]
 
 [node name="BasicItem" parent="Items" unique_id=1430422570 instance=ExtResource("5_c0lq3")]
@@ -297,13 +261,13 @@ size = Vector3(30, 30, 30)
 material = SubResource("StandardMaterial3D_rnapq")
 
 [node name="Ramp9" type="CSGBox3D" parent="Ramps" unique_id=1258086640]
-transform = Transform3D(0.98434836, 0.17623366, 0, -0.17623366, 0.98434836, 0, 0, 0, 1, -170.2393, 201.31885, -72.037704)
+transform = Transform3D(0.98434836, 0.17623366, 0, -0.17623366, 0.98434836, 0, 0, 0, 1, -170.2393, 201.31885, -67.87222)
 use_collision = true
 size = Vector3(30, 30, 30)
 material = SubResource("StandardMaterial3D_rnapq")
 
 [node name="Ramp10" type="CSGBox3D" parent="Ramps" unique_id=1877682015]
-transform = Transform3D(-0.9841956, -0.17708473, -8.742278e-08, -0.17708473, 0.9841956, 0, 8.604111e-08, 1.548124e-08, -1, -170.2393, 201.31885, -22.885578)
+transform = Transform3D(-0.9841956, -0.17708473, -8.742278e-08, -0.17708473, 0.9841956, 0, 8.604111e-08, 1.548124e-08, -1, -170.2393, 201.31885, -20.813442)
 use_collision = true
 size = Vector3(30, 30, 30)
 material = SubResource("StandardMaterial3D_rnapq")
@@ -315,7 +279,7 @@ size = Vector3(30, 30, 30)
 material = SubResource("StandardMaterial3D_rnapq")
 
 [node name="Ramp12" type="CSGBox3D" parent="Ramps" unique_id=595995293]
-transform = Transform3D(-4.3020556e-08, -7.74062e-09, 1, -0.17708473, 0.9841956, 0, -0.9841956, -0.17708473, -4.371139e-08, -170.2393, 204.83072, 74.442245)
+transform = Transform3D(-4.3020556e-08, -7.74062e-09, 1, -0.17708473, 0.9841956, 0, -0.9841956, -0.17708473, -4.371139e-08, -170.2393, 205.49368, 78.126884)
 use_collision = true
 size = Vector3(30, 30, 30)
 material = SubResource("StandardMaterial3D_rnapq")
@@ -345,13 +309,13 @@ size = Vector3(120, 20, 30)
 material = SubResource("StandardMaterial3D_1p2cn")
 
 [node name="Ramp17" type="CSGBox3D" parent="Ramps" unique_id=2055860635]
-transform = Transform3D(-3.898171e-08, -1.977655e-08, 0.9999999, -0.45243472, 0.89179754, 0, -0.89179754, -0.45243472, -4.3711385e-08, 82.28821, 114.8503, 130.63771)
+transform = Transform3D(-3.898171e-08, -1.977655e-08, 0.9999999, -0.45243472, 0.89179754, 0, -0.89179754, -0.45243472, -4.3711385e-08, 82, 114.85, 130.638)
 use_collision = true
 size = Vector3(120, 20, 30)
 material = SubResource("StandardMaterial3D_1p2cn")
 
 [node name="Ramp18" type="CSGBox3D" parent="Ramps" unique_id=1971621044]
-transform = Transform3D(-3.898171e-08, -1.977655e-08, -0.9999999, -0.45243472, 0.89179754, 0, 0.89179754, 0.45243472, -4.3711385e-08, 82.28821, 115.185555, 32.676056)
+transform = Transform3D(-3.898171e-08, -1.977655e-08, -0.9999999, -0.45243472, 0.89179754, 0, 0.89179754, 0.45243472, -4.3711385e-08, 82, 115.186, 32.676)
 use_collision = true
 size = Vector3(120, 20, 30)
 material = SubResource("StandardMaterial3D_1p2cn")
@@ -372,6 +336,12 @@ material = SubResource("StandardMaterial3D_1p2cn")
 transform = Transform3D(0.99999887, 0.001494998, 0.00012758725, -0.0014939468, 0.9999679, -0.007871669, -0.0001393586, 0.00787147, 0.9999689, -148.982, 145.277, 173)
 use_collision = true
 size = Vector3(200, 10, 20)
+material = SubResource("StandardMaterial3D_1p2cn")
+
+[node name="Ramp21" type="CSGBox3D" parent="Ramps" unique_id=1907620954]
+transform = Transform3D(0.99999887, 0.001494998, 0.00012758725, -0.0014939468, 0.9999679, -0.007871669, -0.0001393586, 0.00787147, 0.9999689, -187.00189, 169.73178, 211.05331)
+use_collision = true
+size = Vector3(120, 15, 20)
 material = SubResource("StandardMaterial3D_1p2cn")
 
 [node name="Ramp15" type="CSGBox3D" parent="Ramps" unique_id=33194317]
@@ -410,13 +380,57 @@ use_collision = true
 size = Vector3(14.464, 17.44, 30)
 material = SubResource("StandardMaterial3D_rnapq")
 
-[node name="Arbre" parent="." unique_id=2105593624 instance=ExtResource("3_1p2cn")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -8.302285, 171.75931, 178.13957)
+[node name="Platforms" type="Node3D" parent="." unique_id=762519184]
+
+[node name="Floor" type="CSGBox3D" parent="Platforms" unique_id=1545904755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.80063, -0.5, 0)
+use_collision = true
+size = Vector3(506.39874, 1, 1000)
+material = SubResource("StandardMaterial3D_xxfff")
+
+[node name="Platform" type="CSGBox3D" parent="Platforms" unique_id=2030212358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 15, 0)
+use_collision = true
+size = Vector3(30, 30, 30)
+material = SubResource("StandardMaterial3D_rnapq")
+
+[node name="Platform7" type="CSGBox3D" parent="Platforms" unique_id=1699295035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 100.367, 81.832)
+use_collision = true
+size = Vector3(30, 14.980591, 30)
+material = SubResource("StandardMaterial3D_rnapq")
+
+[node name="Platform2" type="CSGBox3D" parent="Platforms" unique_id=226759985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85, 25, -145)
+use_collision = true
+size = Vector3(120, 30, 120)
+material = SubResource("StandardMaterial3D_rnapq")
+
+[node name="Platform3" type="CSGBox3D" parent="Platforms" unique_id=523839010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -306, 63, -145)
+use_collision = true
+size = Vector3(120, 30, 120)
+material = SubResource("StandardMaterial3D_rnapq")
+
+[node name="Platform4" type="CSGBox3D" parent="Platforms" unique_id=859695508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -306, 63, 30)
+use_collision = true
+size = Vector3(120, 30, 120)
+material = SubResource("StandardMaterial3D_rnapq")
+
+[node name="Platform5" type="CSGBox3D" parent="Platforms" unique_id=1900167394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -187.44379, 199.90771, -163.56113)
+use_collision = true
+size = Vector3(120, 30, 120)
+material = SubResource("StandardMaterial3D_rnapq")
+
+[node name="Platform6" type="CSGBox3D" parent="Platforms" unique_id=920944821]
+transform = Transform3D(1, 0, 0, 0, 0.8807725, 0.47353974, 0, -0.47353974, 0.8807725, -187, 197.138, 270)
+use_collision = true
+size = Vector3(120, 15, 120)
+material = SubResource("StandardMaterial3D_rnapq")
 
 [node name="Car" parent="." unique_id=1307596595 instance=ExtResource("5_elgv7")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -14, 0.9999981, 57.999992)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=209158929]
-
-[node name="Road" parent="." unique_id=1783974817 instance=ExtResource("7_0xht4")]
-transform = Transform3D(-0.6069897, 0, 0.7947097, 0, 1, 0, -0.7947097, 0, -0.6069897, 181.5153, 255.46152, -285.03485)
