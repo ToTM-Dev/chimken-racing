@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dx48cqa6xdrw3"]
+
+[ext_resource type="Script" uid="uid://dyxucl3iuvx3d" path="res://playground element/Check/check.gd" id="1_27twi"]
+[ext_resource type="PackedScene" uid="uid://hasr3xy1p7el" path="res://playground element/Check/circle_check.glb" id="1_k4rhv"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xxfff"]
+top_radius = 16.0
+bottom_radius = 16.0
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13il8"]
+transparency = 1
+disable_fog = true
+albedo_color = Color(0.023529412, 0.78039217, 0.019607844, 0.7764706)
+emission_enabled = true
+emission = Color(0, 0.8117647, 0, 1)
+emission_energy_multiplier = 10.16
+emission_operator = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xxfff"]
+height = 1.0
+radius = 16.0
+
+[node name="Check" type="Node3D" unique_id=292906813]
+script = ExtResource("1_27twi")
+
+[node name="circle_check" parent="." unique_id=1568399201 instance=ExtResource("1_k4rhv")]
+
+[node name="Portal" type="MeshInstance3D" parent="." unique_id=1783484603]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_xxfff")
+surface_material_override/0 = SubResource("StandardMaterial3D_13il8")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1403797079]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1863287191]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_xxfff")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

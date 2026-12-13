@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://b5gk30vplfxdy" path="res://ITEMS/basic_item.tscn" id="5_c0lq3"]
 [ext_resource type="PackedScene" uid="uid://djlxojx64bs13" path="res://Cars/Delorean/car.tscn" id="5_elgv7"]
 [ext_resource type="PackedScene" uid="uid://lufrlk6c88a0" path="res://assets/Roads/Road.glb" id="7_0xht4"]
+[ext_resource type="PackedScene" uid="uid://dx48cqa6xdrw3" path="res://playground element/Check/Circle_check.tscn" id="7_d85po"]
+[ext_resource type="PackedScene" uid="uid://bnt84ut1m1rf1" path="res://playground element/Check/Check_manager.tscn" id="7_uwegt"]
+[ext_resource type="PackedScene" uid="uid://ctvak4xyywgph" path="res://playground element/Check/Fence_check.tscn" id="9_uwegt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtqlw"]
 sky_top_color = Color(0.20965216, 0.4233227, 0.8407788, 1)
@@ -430,7 +433,17 @@ use_collision = true
 size = Vector3(120, 15, 120)
 material = SubResource("StandardMaterial3D_rnapq")
 
+[node name="Checks" type="Node3D" parent="." unique_id=598927743]
+
 [node name="Car" parent="." unique_id=1307596595 instance=ExtResource("5_elgv7")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -14, 0.9999981, 57.999992)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -49.54004, 0.9999981, 138.56586)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=209158929]
+
+[node name="CheckManager" parent="." unique_id=1079235231 instance=ExtResource("7_uwegt")]
+
+[node name="Check" parent="CheckManager" unique_id=292906813 instance=ExtResource("9_uwegt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 1.670953, 72.65298)
+
+[node name="Check2" parent="CheckManager" unique_id=1319941560 instance=ExtResource("7_d85po")]
+transform = Transform3D(-0.074012555, 0, -1.498173, 0, 1.5, 0, 1.498173, 0, -0.074012555, 310.26315, 273.1115, -386.8596)
