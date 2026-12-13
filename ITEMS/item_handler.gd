@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 		parent.apply_central_impulse(accel_force)
 		nitro_time += delta
 	else:
-		if Input.is_action_just_pressed("nitro") and parent.global_basis.y.y > 0.5 and parent.grounded:
+		if Input.is_action_just_pressed("nitro") and parent.global_basis.y.y > 0.6 and parent.grounded:
 			nitro_time = 0
 
 	
