@@ -132,11 +132,7 @@ func  _physics_process(_delta: float) -> void:
 		new_length = clampf(new_length, -max_speed * 1.5, max_speed * 1.5)
 		linear_velocity = linear_velocity.normalized() * new_length
 
-	if Input.is_action_pressed("reset_car"):
-		linear_velocity  = Vector3.ZERO
-		angular_velocity = Vector3.ZERO
-		global_rotation = Vector3.ZERO
-	if global_position.y<-100:
+	if Input.is_action_pressed("reset_car") or global_position.y<-100:
 		linear_velocity  = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
 		global_position  = initial_pos
