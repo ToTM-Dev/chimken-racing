@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1by1aj5g46e"
-path.s3tc="res://.godot/imported/grid.png-48b6b8b13f6f4ac9f7eb827a1729566f.s3tc.ctex"
+uid="uid://cg36fic7oyebl"
+path.s3tc="res://.godot/imported/test_platform_1_Platforms.png-49df0d7d556f9f78528b72e4528ddeb7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "acbd2e2d5ea2cd6694df3317e6d0d0db"
+}
 
 [deps]
 
-source_file="res://Maps/grid.png"
-dest_files=["res://.godot/imported/grid.png-48b6b8b13f6f4ac9f7eb827a1729566f.s3tc.ctex"]
+source_file="res://Maps/base_map/test_platform_1_Platforms.png"
+dest_files=["res://.godot/imported/test_platform_1_Platforms.png-49df0d7d556f9f78528b72e4528ddeb7.s3tc.ctex"]
 
 [params]
 

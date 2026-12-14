@@ -13,7 +13,7 @@ var timer        : float = 0
 func _ready() -> void:
 	
 	
-	label.text = "Time : 0.0"
+	label.text = "Time : 0.0s"
 	time_started = false
 	
 	for i in get_children():
@@ -33,7 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func reset() -> void:
 	
-	label.text = "Time : 0.0"
+	label.text = "Time : 0.0s"
 	time_started = false
 	timer = 0
 	
@@ -60,5 +60,5 @@ func _on_car_passed():
 func _process(delta: float) -> void:
 	if time_started:
 		timer += delta
-		label.text = "Time : " + str(round(timer * 100)/100)
+		label.text = "Time : " + str(round(timer * 1000)/1000) + "s"
 		
