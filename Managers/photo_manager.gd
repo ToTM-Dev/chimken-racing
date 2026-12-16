@@ -39,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action("photo_take"):
 		await RenderingServer.frame_post_draw
-		take_photo()
+		take_photo(false, true)
 		photo_mode = 2
 		ProjectSettings.set_setting("rendering/scaling_3d/scale", .75)
 	

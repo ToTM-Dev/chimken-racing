@@ -18,12 +18,13 @@ config/name="Chimckenz Racing"
 config/description=" A racing game ?"
 config/version="26.12.15.1"
 config/tags=PackedStringArray("combat", "course", "test")
-run/main_scene="uid://duuhvm52bc8rv"
+run/main_scene="uid://dl1vi5a1071ri"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Chicken n Games"
 config/features=PackedStringArray("4.5", "Forward Plus")
 run/max_fps=30
-boot_splash/bg_color=Color(0.17679337, 0.07052865, 0.30235007, 1)
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
 config/icon="uid://btpwefnvbipse"
 
 [audio]
@@ -267,4 +268,3 @@ common/physics_ticks_per_second=120
 [rendering]
 
 textures/default_filters/anisotropic_filtering_level=1
-scaling_3d/scale=0.5
