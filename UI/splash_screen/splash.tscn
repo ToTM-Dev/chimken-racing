@@ -1,8 +1,23 @@
 [gd_scene load_steps=10 format=3 uid="uid://dl1vi5a1071ri"]
 
-[ext_resource type="Script" uid="uid://bmc0p3lwg7qwd" path="res://Managers/splash_screen/splash.gd" id="1_b04ml"]
-[ext_resource type="Texture2D" uid="uid://6amcol64mq5h" path="res://Managers/splash_screen/particle_flipbook.webp" id="2_13jq6"]
-[ext_resource type="Texture2D" uid="uid://dks3lmwl2b10d" path="res://Managers/splash_screen/logo_large_color_dark.svg" id="2_50j67"]
+[ext_resource type="Script" uid="uid://bmc0p3lwg7qwd" path="res://UI/splash_screen/splash.gd" id="1_b04ml"]
+[ext_resource type="Texture2D" uid="uid://6amcol64mq5h" path="res://UI/splash_screen/particle_flipbook.webp" id="2_13jq6"]
+[ext_resource type="Texture2D" uid="uid://dks3lmwl2b10d" path="res://UI/splash_screen/logo_large_color_dark.svg" id="2_50j67"]
+
+[sub_resource type="Animation" id="Animation_876of"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_mqt7d"]
 resource_name = "in_out"
@@ -18,21 +33,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1.802501, 0.13869616),
 "update": 0,
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_876of"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("FadeOverlay:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e7w7k"]
