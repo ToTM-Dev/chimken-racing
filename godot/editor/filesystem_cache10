@@ -1,0 +1,39 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1797376281
+export_presets.cfg::TextFile::-1::1797375163::0::1::::<><><>0<>0<><>::
+icon.svg::CompressedTexture2D::3752317579798115540::1770022400::1797376002::1::::<><><>0<>0<>b518a4b2b78ea57818d74f205386ce91<>res://godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+README.md::TextFile::-1::1770022400::0::1::::<><><>0<>0<><>::
+::res://Cars/::1797258262
+base_car.tscn::PackedScene::1872684509944348476::1797173517::0::1::::<><><>0<>0<><>::uid://chxj4su5rgrqk::::res://Cars/raycast_car.gd<>uid://uvcjocwgmyas::::res://Cars/raycast_wheel.gd<>uid://boquh100fc2yf::::res://Cars/base_car_front_wheels_grip_curve.tres<>uid://cusu7l21h6ti6::::res://Cars/base_car_rear_wheels_grip_curve.tres<>uid://c0sx25wmqqej8::::res://Cars/camera_pivot_car_follower.gd<>uid://b8gdrrmttww63::::res://UI/UI_player.tscn<>uid://bofsr8gywr31q::::res://ITEMS/item_handler.tscn
+base_car_front_wheels_grip_curve.tres::Curve::3403322784473066465::1797016943::0::1::::<><><>0<>0<><>::
+base_car_rear_wheels_grip_curve.tres::Curve::6215049145638698595::1797016943::0::1::::<><><>0<>0<><>::
+camera_pivot_car_follower.gd::GDScript::6566167575432590307::1797170496::0::1::::<>Node3D<><>0<>0<><>::
+raycast_car.gd::GDScript::5312243179856371182::1797258262::0::1::::RaycastCar<>RigidBody3D<><>0<>0<><>::
+raycast_wheel.gd::GDScript::1447267051151187570::1796674033::0::1::::RaycastWheel<>RayCast3D<><>0<>0<><>::
+::res://Cars/Delorean/::1797376150
+car.tscn::PackedScene::7815091800752515152::1797374759::0::1::::<><><>0<>0<><>::uid://1xe3tmhji4ay::::res://Cars/base_car.tscn<>uid://dyfvab3c6374i::::res://Cars/Delorean/delorean.glb
+delorean.glb::PackedScene::8855391339921784562::1796679527::1797376150::1::::<><><>0<>0<>1e6fe9b3af9f5f3f6929021f958f4ab8<>res://godot/imported/delorean.glb-5eb90c23dd2e77847be0b9e07dceb230.scn::
+::res://ITEMS/::1797174269
+basic_item.gd::GDScript::2269400290334746906::1796762451::0::1::::<>Node3D<><>0<>0<><>::
+basic_item.tscn::PackedScene::4505130777736533586::1796761475::0::1::::<><><>0<>0<><>::uid://7lkxrbv4xo8y::::res://ITEMS/basic_item.gd
+item_handler.gd::GDScript::1855032090832320155::1797172427::0::1::::<>Node<><>0<>0<><>::
+item_handler.tscn::PackedScene::3380511391421965148::1797174269::0::1::::<><><>0<>0<><>::uid://1oudwjwy0rxb::::res://ITEMS/item_handler.gd
+::res://Managers/::1797375637
+game_manager.gd::GDScript::8686038557076877227::1797367738::0::1::::<>Node<><>0<>0<><>::
+photo_manager.gd::GDScript::2672411462797420292::1797375637::0::1::::<>Node3D<><>0<>0<><>::
+::res://Maps/::1797376252
+::res://playground element/::1797183782
+::res://playground element/Check/::1797376151
+check.gd::GDScript::8892493519581032575::1797182202::0::1::::Check<>Node3D<><>0<>0<><>::
+Check_manager.gd::GDScript::925416210826917309::1797263776::0::1::::CheckManager<>Node3D<><>0<>0<><>::
+Check_manager.tscn::PackedScene::3340155358115878680::1797183783::0::1::::<><><>0<>0<><>::uid://ngjp8cryaynd::::res://playground element/Check/Check_manager.gd
+circle_check.glb::PackedScene::492446677142533483::1797172132::1797376151::1::::<><><>0<>0<>20e619e8e30cad91c38a38d99b40e15f<>res://godot/imported/circle_check.glb-4eb05f20da5456ee065ec4a38d28ce88.scn::
+Circle_check.tscn::PackedScene::8835480483783859124::1797183783::0::1::::<><><>0<>0<><>::uid://dyxucl3iuvx3d::::res://playground element/Check/check.gd<>uid://hasr3xy1p7el::::res://playground element/Check/circle_check.glb
+fence.glb::PackedScene::6535715223154381132::1797183755::1797376151::1::::<><><>0<>0<>29e8f106df9e854ac3dd8fe2af776c63<>res://godot/imported/fence.glb-2a79fc66f7ee6dd9c49a70b5f1231d98.scn::
+Fence_check.tscn::PackedScene::6149800747114171789::1797184011::0::1::::<><><>0<>0<><>::uid://dyxucl3iuvx3d::::res://playground element/Check/check.gd<>uid://c0d7jlyr2wl2k::::res://playground element/Check/fence.glb
+::res://Sounds/::1797375658
+A Three Persons Caravan.ogg::AudioStreamOggVorbis::40227415089692269::1797026377::1797375658::1::::<><><>0<>0<>a26c1c327f5a61ab021cc433447f083d<>res://godot/imported/A Three Persons Caravan.ogg-29e9e6feea1e21f934c98920c053ae8c.oggvorbisstr::
+default_bus_layout.tres::AudioBusLayout::1096559632051420413::1797088596::0::1::::<><><>0<>0<><>::
+::res://UI/::1797020078
+ui_player.gd::GDScript::5411669467738023745::1797020078::0::1::::<>Control<><>0<>0<><>::
+UI_player.tscn::PackedScene::4715252212071371090::1797020078::0::1::::<><><>0<>0<><>::uid://cjdpn1y68cebp::::res://UI/ui_player.gd

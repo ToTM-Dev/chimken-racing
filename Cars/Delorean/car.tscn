@@ -53,7 +53,7 @@ visible = false
 
 [node name="WheelFL" parent="." index="5" unique_id=333407906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.3337316, -1.155115)
-spring_strength = 500.0
+spring_strength = 600.0
 spring_damping = 10.0
 rest_dist = 0.1
 wheel_radius = 0.55
@@ -63,7 +63,7 @@ slipping_x_traction = 1.0
 
 [node name="WheelFR" parent="." index="6" unique_id=1360469805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.3337316, -1.155115)
-spring_strength = 500.0
+spring_strength = 600.0
 spring_damping = 10.0
 rest_dist = 0.1
 wheel_radius = 0.55
@@ -73,7 +73,7 @@ slipping_x_traction = 1.0
 
 [node name="WheelRL" parent="." index="7" unique_id=39870112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.3837316, 1.2646073)
-spring_strength = 500.0
+spring_strength = 600.0
 spring_damping = 10.0
 rest_dist = 0.1
 wheel_radius = 0.55
@@ -82,7 +82,7 @@ slipping_x_traction = 1.0
 
 [node name="WheelRR" parent="." index="8" unique_id=2103998039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.3837316, 1.2646073)
-spring_strength = 500.0
+spring_strength = 600.0
 spring_damping = 10.0
 rest_dist = 0.1
 wheel_radius = 0.55
