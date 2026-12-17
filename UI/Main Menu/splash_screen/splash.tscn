@@ -1,8 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://dl1vi5a1071ri"]
+[gd_scene format=3 uid="uid://dl1vi5a1071ri"]
 
-[ext_resource type="Script" uid="uid://bmc0p3lwg7qwd" path="res://UI/splash_screen/splash.gd" id="1_b04ml"]
-[ext_resource type="Texture2D" uid="uid://6amcol64mq5h" path="res://UI/splash_screen/particle_flipbook.webp" id="2_13jq6"]
-[ext_resource type="Texture2D" uid="uid://dks3lmwl2b10d" path="res://UI/splash_screen/logo_large_color_dark.svg" id="2_50j67"]
+[ext_resource type="Script" uid="uid://bmc0p3lwg7qwd" path="res://UI/Main Menu/splash_screen/splash.gd" id="1_b04ml"]
+[ext_resource type="Texture2D" uid="uid://6amcol64mq5h" path="res://UI/Main Menu/splash_screen/particle_flipbook.webp" id="2_13jq6"]
+[ext_resource type="Texture2D" uid="uid://dks3lmwl2b10d" path="res://UI/Main Menu/splash_screen/logo_large_color_dark.svg" id="2_50j67"]
 
 [sub_resource type="Animation" id="Animation_876of"]
 length = 0.001
@@ -21,7 +21,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_mqt7d"]
 resource_name = "in_out"
-length = 2.3
+length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -29,7 +29,7 @@ tracks/0/path = NodePath("FadeOverlay:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 2),
+"times": PackedFloat32Array(0, 0.96666664, 2.5333333),
 "transitions": PackedFloat32Array(1, 1.802501, 0.13869616),
 "update": 0,
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
@@ -55,7 +55,7 @@ point_count = 2
 offsets = PackedFloat32Array(0, 0.16049382, 0.25308642, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[node name="Splash" type="Control"]
+[node name="Splash" type="Control" unique_id=2068115067]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,13 +64,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_b04ml")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_e7w7k")
-}
-autoplay = "splash"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=732639911]
+libraries/ = SubResource("AnimationLibrary_e7w7k")
+autoplay = &"splash"
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=87452402]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,7 +77,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.9655171)
 
-[node name="Particles" type="CPUParticles2D" parent="."]
+[node name="Particles" type="CPUParticles2D" parent="." unique_id=1616621151]
 material = SubResource("CanvasItemMaterial_xoh7v")
 position = Vector2(576, 324)
 amount = 40
@@ -100,7 +98,7 @@ color = Color(0.0925, 0.12925005, 0.25, 1)
 color_ramp = SubResource("Gradient_wyt6d")
 anim_offset_max = 1.0
 
-[node name="Logo" type="TextureRect" parent="."]
+[node name="Logo" type="TextureRect" parent="." unique_id=1318099799]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -115,7 +113,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_50j67")
 
-[node name="FadeOverlay" type="ColorRect" parent="."]
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=243150412]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

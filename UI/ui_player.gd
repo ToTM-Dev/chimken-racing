@@ -14,4 +14,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	visible = true
 	label.text = "Speed = " + str(round(parent.linear_velocity.dot(-parent.global_basis.z.normalized())))

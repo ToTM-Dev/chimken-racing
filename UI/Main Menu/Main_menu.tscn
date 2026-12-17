@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://4yyjdb8t68wx"]
+
+[ext_resource type="Script" uid="uid://dl26qrhx03t7p" path="res://UI/Main Menu/main_menu.gd" id="1_vbv8a"]
+[ext_resource type="PackedScene" uid="uid://c0oixfq72y307" path="res://assets/Terrains/terrain_map_1.glb" id="2_j14v2"]
+[ext_resource type="PackedScene" uid="uid://djlxojx64bs13" path="res://Cars/Delorean/car.tscn" id="3_bxr2w"]
+[ext_resource type="PackedScene" uid="uid://lufrlk6c88a0" path="res://assets/Roads/Road.glb" id="3_kf4xf"]
+[ext_resource type="AudioStream" uid="uid://tqsl3mxrawj" path="res://Sounds/A Three Persons Caravan.ogg" id="5_kf4xf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kf4xf"]
+sky_top_color = Color(0.59, 0.38644996, 0.31859997, 1)
+sky_horizon_color = Color(0.6748917, 0.6440604, 0.5946975, 1)
+ground_bottom_color = Color(0.118686445, 0.19891095, 0.06930936, 1)
+ground_horizon_color = Color(0.6748917, 0.6440604, 0.5946975, 1)
+
+[sub_resource type="Sky" id="Sky_xgrit"]
+sky_material = SubResource("ProceduralSkyMaterial_kf4xf")
+
+[sub_resource type="Environment" id="Environment_27vru"]
+background_mode = 2
+sky = SubResource("Sky_xgrit")
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.6228438, 0.53561014, 0.40969107, 1)
+fog_density = 0.8548
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0242
+volumetric_fog_albedo = Color(0.8713276, 0.8461366, 0.92515326, 1)
+volumetric_fog_anisotropy = -0.49
+volumetric_fog_sky_affect = 0.83
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljys0"]
+albedo_color = Color(0.50140655, 0.5014065, 0.5014065, 1)
+
+[sub_resource type="Gradient" id="Gradient_bxr2w"]
+colors = PackedColorArray(0, 0, 0, 0.49019608, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kf4xf"]
+gradient = SubResource("Gradient_bxr2w")
+
+[sub_resource type="LabelSettings" id="LabelSettings_bxr2w"]
+font_size = 106
+font_color = Color(0.49, 0.33973336, 0.26459998, 0.7176471)
+outline_size = 6
+
+[sub_resource type="Animation" id="Animation_g7cx6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/UI/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vbv8a"]
+resource_name = "in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/UI/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.43527523, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt2ja"]
+_data = {
+&"RESET": SubResource("Animation_g7cx6"),
+&"in": SubResource("Animation_vbv8a")
+}
+
+[node name="MainMenu" type="Node3D" unique_id=1329317796]
+script = ExtResource("1_vbv8a")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1474204574]
+process_mode = 4
+environment = SubResource("Environment_27vru")
+
+[node name="3d Ojects" type="Node3D" parent="." unique_id=1246577046]
+
+[node name="terrain_map_1" parent="3d Ojects" unique_id=874815425 instance=ExtResource("2_j14v2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="Road" parent="3d Ojects" unique_id=772009085 instance=ExtResource("3_kf4xf")]
+transform = Transform3D(-0.09185304, -0.030733595, 0.024868986, -0.031730466, 0.09483237, 0, -0.023583848, -0.007891044, -0.096858315, 0, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="3d Ojects" unique_id=2108686428]
+transform = Transform3D(-0.41542783, 0.26334888, 0.8706705, -0.041507963, 0.9506887, -0.30735663, -0.90867865, -0.16382426, -0.38401148, 1.666, -3.183, 7.327)
+size = Vector3(32.591, 7.884, 9.835)
+material = SubResource("StandardMaterial3D_ljys0")
+
+[node name="Car" parent="3d Ojects" unique_id=696189158 instance=ExtResource("3_bxr2w")]
+process_mode = 4
+transform = Transform3D(-0.41623035, 0.2634254, 0.87026393, -0.041612998, 0.95059144, -0.30764294, -0.90830636, -0.16426462, -0.384703, -10.617628, 6.6574726, 2.3296847)
+metadata/_edit_group_ = true
+
+[node name="Lights" type="Node3D" parent="." unique_id=769090602]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1464069673]
+transform = Transform3D(-0.9396926, 0.12922916, -0.3166664, 0, 0.9258706, 0.3778408, 0.34202015, 0.3550542, -0.87003374, 0, 0, 0)
+light_color = Color(0.9160906, 0.585713, 0.42872795, 1)
+light_bake_mode = 1
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.035
+directional_shadow_max_distance = 2736.2
+
+[node name="SpotLight3D" type="OmniLight3D" parent="Lights" unique_id=248529749]
+transform = Transform3D(0.14836179, 0.4750257, -0.867375, -0.05380229, 0.87965965, 0.4725508, 0.98746854, -0.02344172, 0.15606536, -14.923, 8.191, 3.565)
+light_color = Color(0.92086375, 0.8639174, 0.55590284, 1)
+light_energy = 1.995
+light_bake_mode = 1
+shadow_enabled = true
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1274912088]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -10.617628, 6.6574726, 2.3296847)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1713155793]
+transform = Transform3D(-0.44775915, -0.06859864, -0.8915189, 0, 0.9970527, -0.07671903, 0.8941542, -0.034351647, -0.44643947, -4.6813726, 0.6765275, -0.5986848)
+current = true
+fov = 75.1
+size = 15.197
+near = 1.207
+far = 2290.85
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=23654857]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=577317339]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UI" unique_id=911471048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_kf4xf")
+
+[node name="Main" type="Control" parent="CanvasLayer/UI" unique_id=1260487336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/Main" unique_id=654314728]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -416.0
+offset_top = 53.0
+offset_right = 403.0
+offset_bottom = 199.0
+grow_horizontal = 2
+text = "Chimken Racing"
+label_settings = SubResource("LabelSettings_bxr2w")
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CanvasLayer/UI/Main" unique_id=1880272796]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 153.0
+offset_top = 23.0
+offset_right = 403.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme_override_font_sizes/font_size = 31
+text = "Start Game"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/UI/Main" unique_id=2098742968]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 298.0
+offset_top = 97.0
+offset_right = 398.0
+offset_bottom = 137.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../StartButton")
+theme_override_font_sizes/font_size = 16
+text = "Quit Game"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI" unique_id=943811547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI" unique_id=1579527033]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_dt2ja")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=603978385]
+stream = ExtResource("5_kf4xf")
+autoplay = true
+
+[connection signal="pressed" from="CanvasLayer/UI/Main/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Main/QuitButton" to="." method="_on_quit_button_pressed"]
