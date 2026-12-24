@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bonx1s1clbl06"]
+
+[ext_resource type="PackedScene" uid="uid://cdaiuxuyuelul" path="res://Maps/bac_à _jouets/map.glb" id="2_4cexd"]
+[ext_resource type="PackedScene" uid="uid://djlxojx64bs13" path="res://Cars/Delorean/car.tscn" id="3_4cexd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtqlw"]
+
+[sub_resource type="Sky" id="Sky_rnapq"]
+sky_material = SubResource("ProceduralSkyMaterial_rtqlw")
+
+[sub_resource type="Environment" id="Environment_1p2cn"]
+background_mode = 2
+sky = SubResource("Sky_rnapq")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_exposure = 1.21
+tonemap_white = 3.4
+fog_mode = 1
+fog_light_color = Color(0.5076358, 0.56689477, 0.5370183, 1)
+fog_density = 0.6524
+fog_sky_affect = 0.755
+fog_height = -15.0
+fog_height_density = 0.2119
+fog_depth_curve = 2.0705302
+fog_depth_begin = 116.0
+fog_depth_end = 380.9
+adjustment_saturation = 1.17
+
+[node name="Map" type="Node3D" unique_id=1606657876]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1750325627]
+transform = Transform3D(0.87276226, -0.4881454, 0, 0.48814538, 0.8727623, 0, 0, 0, 1, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_2 = 1.0
+directional_shadow_split_3 = 1.0
+directional_shadow_max_distance = 8192.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1105086544]
+environment = SubResource("Environment_1p2cn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1873587678]
+
+[node name="map" parent="." unique_id=1063202298 instance=ExtResource("2_4cexd")]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, 0, 0, 0)
+
+[node name="Car" parent="." unique_id=1687239258 instance=ExtResource("3_4cexd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.054969, 6.1645236, 0.32)

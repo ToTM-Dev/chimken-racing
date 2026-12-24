@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cranirggicrn1"]
+
+[ext_resource type="Script" uid="uid://cnaq471ryqeiy" path="res://UI/Map_selector/map_selector.gd" id="1_53lfh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ai3ju"]
+font_size = 81
+
+[node name="MapSelector" type="Control" unique_id=1443600288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_53lfh")
+intern_maps = Array[String](["res://Maps/base_map/", "res://Maps/circuit/", "res://Maps/bac_à _jouets/"])
+
+[node name="Label" type="Label" parent="." unique_id=2113484747]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -42.0
+offset_top = 35.0
+offset_right = 43.0
+offset_bottom = 58.0
+grow_horizontal = 2
+text = "Map Selection"
+label_settings = SubResource("LabelSettings_ai3ju")
+
+[node name="GridContainer" type="HFlowContainer" parent="." unique_id=702616585]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -482.0
+offset_top = -90.0
+offset_right = 507.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=627832678]
+layout_mode = 0
+offset_left = 844.0
+offset_top = 573.0
+offset_right = 1121.0
+offset_bottom = 626.0
+theme_override_font_sizes/font_size = 37
+text = "Main Menu"
+
+[connection signal="pressed" from="MainMenuButton" to="." method="_on_main_menu_button_pressed"]

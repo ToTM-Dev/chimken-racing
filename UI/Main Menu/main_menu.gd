@@ -13,7 +13,7 @@ func _ready() -> void:
 	
 
 func _on_start_button_pressed() -> void:
-	get_tree().change_scene_to_packed(load("res://Maps/base_map/map.tscn"))
+	get_tree().change_scene_to_packed(load("res://UI/Map_selector/map_selector.tscn"))
 
 #func _process(_delta: float) -> void:
 	#button.add_theme_font_size_override("font_size", floor(sin(Time.get_ticks_msec()/500.0)*40)+70)

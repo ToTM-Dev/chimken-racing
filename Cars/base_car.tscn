@@ -5,7 +5,7 @@
 [ext_resource type="Curve" uid="uid://boquh100fc2yf" path="res://Cars/base_car_front_wheels_grip_curve.tres" id="3_6nj2j"]
 [ext_resource type="Curve" uid="uid://cusu7l21h6ti6" path="res://Cars/base_car_rear_wheels_grip_curve.tres" id="3_iumtv"]
 [ext_resource type="Script" uid="uid://c0sx25wmqqej8" path="res://Cars/camera_pivot_car_follower.gd" id="5_sy84y"]
-[ext_resource type="PackedScene" uid="uid://b8gdrrmttww63" path="res://UI/UI_player.tscn" id="6_xt37i"]
+[ext_resource type="PackedScene" uid="uid://b8gdrrmttww63" path="res://UI/UI_player/UI_player.tscn" id="6_xt37i"]
 [ext_resource type="PackedScene" uid="uid://bofsr8gywr31q" path="res://ITEMS/item_handler.tscn" id="7_53ro3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hvwjs"]

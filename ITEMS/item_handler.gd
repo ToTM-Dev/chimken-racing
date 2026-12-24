@@ -29,4 +29,7 @@ func _process(delta: float) -> void:
 
 	
 	if Input.is_action_just_pressed("jump") and parent.grounded:
-		parent.linear_velocity.y = 100
+		if parent.linear_velocity.y > 0:
+			parent.linear_velocity.y += 100
+		else:
+			parent.linear_velocity.y = 100

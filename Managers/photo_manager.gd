@@ -4,16 +4,20 @@ var photo_mode   : int = 0
 var camera       : Camera3D
 var scene_camera : Camera3D
 var cam_speed    : float = 1
+var can_photo    : bool  = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	var dir = DirAccess.open(OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP))
 	dir.make_dir("cr_photos")
+	get_tree().scene_changed.connect(verify_can_photo)
 	
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if !can_photo: return
+	
 	if event.is_action("screen_shot") and photo_mode == 0:
 		disable_UI()
 		
@@ -95,12 +99,14 @@ func _process(delta: float) -> void:
 
 
 func disable_UI():
+	if get_tree().current_scene.find_child("CheckManager"):
 		get_tree().current_scene.find_child("CheckManager").get_child(0).visible = false
-		get_tree().current_scene.find_child("Car").find_child("UiPlayer").visible = false
+	get_tree().current_scene.find_child("Car").find_child("UiPlayer").visible = false
 
 func enable_UI():
+	if get_tree().current_scene.find_child("CheckManager"):
 		get_tree().current_scene.find_child("CheckManager").get_child(0).visible = true
-		get_tree().current_scene.find_child("Car").find_child("UiPlayer").visible = true
+	get_tree().current_scene.find_child("Car").find_child("UiPlayer").visible = true
 
 func take_photo(fullscreen : bool = true, icon_mode : bool = false):
 	
@@ -109,9 +115,9 @@ func take_photo(fullscreen : bool = true, icon_mode : bool = false):
 	var ss = get_viewport().get_texture().get_image()
 	
 	if !fullscreen:
-		var size : float = ss.get_height()
-		var x : int = floor(float(ss.get_width())/2-size/2)
-		ss = ss.get_region(Rect2i(x, 0, floor(size), floor(size)))
+		var ratio : float = float(ss.get_height()) * 5/6
+		var x : int = floor(float(ss.get_width())/2-ratio/2)
+		ss = ss.get_region(Rect2i(x, 0, floor(ratio), ss.get_height()))
 	
 	if icon_mode:
 		var map_path : String = get_tree().current_scene.scene_file_path.trim_suffix("map.tscn")
@@ -120,3 +126,7 @@ func take_photo(fullscreen : bool = true, icon_mode : bool = false):
 		var map_name : String = get_tree().current_scene.scene_file_path.split("/")[-2]
 		ss.save_png(OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP) + "//cr_photos//" + date + "_" + map_name + "_photo.png")
 	
+
+
+func verify_can_photo():
+	can_photo = get_tree().current_scene.name == "Map"

@@ -32,6 +32,7 @@ var is_braking               : bool = false
 func  _ready() -> void:
 	if replace_wheel:
 		wheel = replace_wheel
+		wheel.reparent(self)
 	target_position.y = -(rest_dist + wheel_radius + over_extend)
 	
 	if shapecast:
