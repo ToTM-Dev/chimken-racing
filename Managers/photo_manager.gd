@@ -16,10 +16,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if !can_photo: return
+	if !can_photo or GameManager.in_pause_menu: return
 	
 	if event.is_action("screen_shot") and photo_mode == 0:
-		disable_UI()
+		SignalBus.hide_ui.emit()
 		
 		cam_speed = 1
 		
@@ -43,7 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event.is_action("photo_take"):
 		await RenderingServer.frame_post_draw
-		take_photo(false, true)
+		take_photo(true)
 		photo_mode = 2
 		ProjectSettings.set_setting("rendering/scaling_3d/scale", .75)
 	
@@ -90,23 +90,12 @@ func _process(delta: float) -> void:
 		
 		if camera.global_position.distance_to(scene_camera.global_position) <0.3:
 			photo_mode = 0
-			enable_UI()
+			SignalBus.show_ui.emit()
 			get_tree().paused = false
 			scene_camera.make_current()
 		
 		
 		
-
-
-func disable_UI():
-	if get_tree().current_scene.find_child("CheckManager"):
-		get_tree().current_scene.find_child("CheckManager").get_child(0).visible = false
-	get_tree().current_scene.find_child("Car").find_child("UiPlayer").visible = false
-
-func enable_UI():
-	if get_tree().current_scene.find_child("CheckManager"):
-		get_tree().current_scene.find_child("CheckManager").get_child(0).visible = true
-	get_tree().current_scene.find_child("Car").find_child("UiPlayer").visible = true
 
 func take_photo(fullscreen : bool = true, icon_mode : bool = false):
 	

@@ -1,10 +1,12 @@
 extends Node
 
+@export var jump_enable: bool = false
+
 var parent : RaycastCar
 
-var nitro_enabled_time : float  = 0.3
+var nitro_enabled_time : float  = 0.5
 var nitro_time         : float = 10
-var nitro_power        : int   = 2
+var nitro_power        : float   = 0.1
 
 
 func _ready() -> void:
@@ -28,7 +30,7 @@ func _process(delta: float) -> void:
 			nitro_time = 0
 
 	
-	if Input.is_action_just_pressed("jump") and parent.grounded:
+	if Input.is_action_just_pressed("jump") and parent.grounded and jump_enable:
 		if parent.linear_velocity.y > 0:
 			parent.linear_velocity.y += 100
 		else:

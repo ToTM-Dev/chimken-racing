@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://djlxojx64bs13"]
+
+[ext_resource type="PackedScene" uid="uid://1xe3tmhji4ay" path="res://Cars/base_car.tscn" id="1_5yujh"]
+[ext_resource type="PackedScene" uid="uid://dyfvab3c6374i" path="res://Cars/Delorean/delorean.glb" id="2_yxayw"]
+
+[sub_resource type="Curve" id="Curve_rslf4"]
+_data = [Vector2(0, 0.31858408), 0.0, 0.0, 0, 0, Vector2(0.5050505, 0.815126), 0.72458667, 0.72458667, 0, 0, Vector2(0.75084174, 0.058823466), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_yxayw"]
+_limits = [0.0, 1.0, -1.0, 1.0]
+_data = [Vector2(-0.64983165, 0), 0.0, 0.0, 0, 0, Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.993266, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rslf4"]
+size = Vector3(2.4530563, 0.6401367, 4.1759033)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptmmi"]
+size = Vector3(2.016899, 1.0240479, 2.7805557)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e6c6i"]
+radius = 0.81396484
+height = 4.0341797
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yxayw"]
+albedo_color = Color(0.54660004, 0.10799999, 0.72, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rslf4"]
+albedo_color = Color(0.13527499, 0.21, 0.08189999, 1)
+metallic = 0.52
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptmmi"]
+transparency = 1
+albedo_color = Color(0.5621, 0.6320584, 0.73, 0.7411765)
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6c6i"]
+albedo_color = Color(0.62, 0.5476667, 0.186, 1)
+roughness = 0.13
+emission_enabled = true
+emission = Color(0.54, 0.3699, 0.054000016, 1)
+emission_energy_multiplier = 1.45
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ptmmi"]
+height = 0.63
+radius = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_e6c6i"]
+height = 0.63
+radius = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tqo20"]
+height = 0.63
+radius = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4j6b3"]
+height = 0.63
+radius = 0.3
+
+[node name="Car" unique_id=1687239258 instance=ExtResource("1_5yujh")]
+gravity_scale = 9.0
+max_speed = 180.0
+accel_curve = SubResource("Curve_rslf4")
+tire_max_turn_degrees = 10.0
+turn_input_curve = SubResource("Curve_yxayw")
+max_tilt_angle = 20.0
+
+[node name="CarBody" parent="." index="0" unique_id=363619814]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1590560450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15693164, 0.086)
+visible = false
+shape = SubResource("BoxShape3D_rslf4")
+
+[node name="CollisionShape3D2" parent="." index="2" unique_id=1734063866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011936188, 0.010732919, 0.79390395)
+visible = false
+shape = SubResource("BoxShape3D_ptmmi")
+
+[node name="CollisionShape3D3" parent="." index="3" unique_id=1418676173]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.28545213, 0.1546402)
+visible = false
+shape = SubResource("CapsuleShape3D_e6c6i")
+
+[node name="delorean" parent="." index="4" unique_id=1614049044 instance=ExtResource("2_yxayw")]
+
+[node name="Carrosserie" parent="delorean" index="0" unique_id=1918929286]
+surface_material_override/0 = SubResource("StandardMaterial3D_yxayw")
+surface_material_override/1 = SubResource("StandardMaterial3D_rslf4")
+surface_material_override/2 = SubResource("StandardMaterial3D_ptmmi")
+surface_material_override/3 = SubResource("StandardMaterial3D_e6c6i")
+
+[node name="CSGBox3D" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="0" unique_id=1627202713]
+visible = false
+
+[node name="CSGBox3D3" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="1" unique_id=1448331476]
+visible = false
+
+[node name="CSGBox3D2" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="2" unique_id=1046380320]
+visible = false
+
+[node name="WheelFL" parent="." index="6" unique_id=333407906 node_paths=PackedStringArray("replace_wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.40535975, -1.0984094)
+replace_wheel = NodePath("../delorean/FL")
+spring_strength = 800.0
+spring_damping = 10.0
+rest_dist = 0.1
+over_extend = 0.75
+wheel_radius = 0.6
+z_brake_traction = 0.3
+handbreak_x_traction = 0.2
+slipping_x_traction = 1.0
+
+[node name="Cylinder" parent="WheelFL" index="0" unique_id=2035273210]
+visible = false
+
+[node name="ShapeCast3D" parent="WheelFL" index="1" unique_id=467971142]
+shape = SubResource("CylinderShape3D_ptmmi")
+
+[node name="WheelFR" parent="." index="7" unique_id=1360469805 node_paths=PackedStringArray("replace_wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.40535975, -1.0984094)
+replace_wheel = NodePath("../delorean/FR")
+spring_strength = 800.0
+spring_damping = 10.0
+rest_dist = 0.1
+over_extend = 0.75
+wheel_radius = 0.6
+z_brake_traction = 0.3
+handbreak_x_traction = 0.2
+slipping_x_traction = 1.0
+
+[node name="Cylinder_002" parent="WheelFR" index="0" unique_id=2054565722]
+visible = false
+
+[node name="ShapeCast3D" parent="WheelFR" index="1" unique_id=29307056]
+shape = SubResource("CylinderShape3D_e6c6i")
+
+[node name="WheelRL" parent="." index="8" unique_id=39870112 node_paths=PackedStringArray("replace_wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.405, 1.2646073)
+replace_wheel = NodePath("../delorean/RL")
+spring_strength = 800.0
+spring_damping = 10.0
+rest_dist = 0.1
+over_extend = 0.75
+wheel_radius = 0.6
+z_brake_traction = 0.3
+slipping_x_traction = 1.0
+
+[node name="Cylinder_001" parent="WheelRL" index="0" unique_id=1878294206]
+visible = false
+
+[node name="ShapeCast3D" parent="WheelRL" index="1" unique_id=853643827]
+shape = SubResource("CylinderShape3D_tqo20")
+
+[node name="WheelRR" parent="." index="9" unique_id=2103998039 node_paths=PackedStringArray("replace_wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.405, 1.2646073)
+replace_wheel = NodePath("../delorean/RR")
+spring_strength = 800.0
+spring_damping = 10.0
+rest_dist = 0.1
+over_extend = 0.75
+wheel_radius = 0.6
+z_brake_traction = 0.3
+slipping_x_traction = 1.0
+
+[node name="Cylinder_003" parent="WheelRR" index="0" unique_id=510773707]
+visible = false
+
+[node name="ShapeCast3D" parent="WheelRR" index="1" unique_id=1272811940]
+shape = SubResource("CylinderShape3D_4j6b3")
+
+[node name="CameraPivot" parent="." index="11" unique_id=770143845]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="Camera3D4" parent="CameraPivot" index="0" unique_id=641400470]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1, -0.18622899, 0.2524075, -2.0797222)
+
+[node name="Camera3D3" parent="CameraPivot" index="1" unique_id=1717902002]
+transform = Transform3D(1, 0, 0, 0, 0.9999939, -0.0034906513, 0, 0.0034906513, 0.9999939, -0.18622898, 1.5420607, 2.8162937)
+
+[node name="Camera3D" parent="CameraPivot" index="3" unique_id=652182506]
+transform = Transform3D(0.9993284, 0.0076186555, -0.035842955, 0, 0.9781476, 0.2079117, 0.036643706, -0.20777206, 0.97749066, -1.2242308, 2.449982, 5.7839622)
+
+[node name="Camera3D2" parent="CameraPivot" index="4" unique_id=1052702862]
+transform = Transform3D(0.9993283, 0.004148186, -0.036408156, 0, 0.9935721, 0.11320321, 0.036643703, -0.11312721, 0.99290454, -0.99818134, 3.2094603, 8.916342)
+
+[node name="UiPlayer" parent="." index="12" unique_id=932665573]
+visible = false
+
+[editable path="delorean"]

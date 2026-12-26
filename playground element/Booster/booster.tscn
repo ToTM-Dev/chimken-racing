@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ccdj0g26mu5re"]
+
+[ext_resource type="Script" uid="uid://d1jicuigp0vhl" path="res://playground element/Booster/booster.gd" id="1_gqkvh"]
+[ext_resource type="Shader" uid="uid://d1t6l7kj5kr1f" path="res://playground element/Booster/booster.gdshader" id="2_i81to"]
+[ext_resource type="Texture2D" uid="uid://bry7ujyriyjwo" path="res://playground element/Booster/booster.png" id="2_lsxdv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gqkvh"]
+render_priority = 0
+shader = ExtResource("2_i81to")
+shader_parameter/image = ExtResource("2_lsxdv")
+shader_parameter/roughness = 0.0
+shader_parameter/scrolling = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsxdv"]
+albedo_color = Color(0.37716255, 0.37716258, 0.37716255, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsxdv"]
+size = Vector3(3, 1, 1)
+
+[node name="Booster" type="Node3D" unique_id=1622462167]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+script = ExtResource("1_gqkvh")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=98044492]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+size = Vector3(1, 0.05, 3)
+material = SubResource("ShaderMaterial_gqkvh")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=322187101]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+size = Vector3(1.2, 0.04, 3.2)
+material = SubResource("StandardMaterial3D_lsxdv")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1118288282]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1166810081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4728253, 0)
+shape = SubResource("BoxShape3D_lsxdv")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

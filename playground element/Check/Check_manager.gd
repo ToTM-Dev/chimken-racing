@@ -14,6 +14,8 @@ func _ready() -> void:
 	
 	
 	label.text = "Time : 0.0s"
+	SignalBus.hide_ui.connect(label.hide)
+	SignalBus.show_ui.connect(label.show)
 	time_started = false
 	
 	for i in get_children():

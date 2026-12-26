@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://ctvak4xyywgph" path="res://playground element/Check/Fence_check.tscn" id="8_8duq7"]
 [ext_resource type="PackedScene" uid="uid://dx48cqa6xdrw3" path="res://playground element/Check/Circle_check.tscn" id="9_ql122"]
 [ext_resource type="PackedScene" uid="uid://i85j6jwfjvur" path="res://Maps/base_map/test_platform_1.glb" id="10_qq7w7"]
+[ext_resource type="PackedScene" uid="uid://ccdj0g26mu5re" path="res://playground element/Booster/booster.tscn" id="13_o2jfm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtqlw"]
 sky_cover = ExtResource("1_kecrg")
@@ -29,7 +30,7 @@ fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.5076358, 0.56689477, 0.5370183, 1)
 fog_density = 0.6524
-fog_sky_affect = 0.755
+fog_sky_affect = 0.404
 fog_height = -15.0
 fog_height_density = 0.2119
 fog_depth_curve = 2.0705302
@@ -76,13 +77,14 @@ albedo_texture = ExtResource("5_x67x5")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1750325627]
 transform = Transform3D(0.030628324, -0.8967381, 0.44150048, 0.20424399, 0.43800262, 0.8754645, -0.9784407, 0.06335983, 0.19656867, 0, 0, 0)
-light_color = Color(1, 0.948, 0.74, 1)
+light_color = Color(1, 0.8000001, 0, 1)
+light_bake_mode = 1
 shadow_enabled = true
 shadow_reverse_cull_face = true
-directional_shadow_split_1 = 0.042
-directional_shadow_split_2 = 1.0
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.115
 directional_shadow_split_3 = 1.0
-directional_shadow_max_distance = 1290.2
+directional_shadow_max_distance = 233.1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1105086544]
 environment = SubResource("Environment_1p2cn")
@@ -91,7 +93,7 @@ environment = SubResource("Environment_1p2cn")
 
 [node name="terrain_map_1" parent="." unique_id=919884892 instance=ExtResource("1_6yxn4")]
 
-[node name="StaticBody3D" parent="terrain_map_1/terrain" parent_id_path=PackedInt32Array(919884892, 2047097286) index="0" unique_id=1684824309]
+[node name="StaticBody3D" parent="terrain_map_1/terrain" parent_id_path=PackedInt32Array(919884892, 1453490617) index="0" unique_id=393997829]
 visible = false
 
 [node name="Road" parent="." unique_id=1140540506 instance=ExtResource("2_ss7bh")]
@@ -433,9 +435,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -67.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -310.94104, 78.18567, 27.387558)
 
 [node name="Floor" type="CSGBox3D" parent="Platforms" unique_id=608334362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.80063, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.460693, -0.5, 0)
 use_collision = true
-size = Vector3(506.39874, 1, 1000)
+size = Vector3(1052.9214, 1, 1000)
 material = SubResource("StandardMaterial3D_xxfff")
 
 [node name="Platform" type="CSGBox3D" parent="Platforms" unique_id=209664873]
@@ -480,6 +482,35 @@ use_collision = true
 size = Vector3(120, 15, 120)
 material = SubResource("StandardMaterial3D_rnapq")
 
+[node name="Boosters" type="Node3D" parent="." unique_id=1839612170]
+
+[node name="Booster" parent="Boosters" unique_id=1622462167 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -143.2431, 0.024992371, 94.79587)
+
+[node name="Booster4" parent="Boosters" unique_id=1051851885 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -52.668365, 0.024992371, 110.143036)
+
+[node name="Booster7" parent="Boosters" unique_id=2119736629 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -52.668365, 0.024992371, 163.37231)
+
+[node name="Booster2" parent="Boosters" unique_id=828279557 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -176.14505, 0.024992371, 21.442642)
+
+[node name="Booster3" parent="Boosters" unique_id=550880562 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -149.09047, 0.024992371, -67.79785)
+
+[node name="Booster5" parent="Boosters" unique_id=427318614 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(5, 0, 0, 0, 4.443228, -2.2929726, 0, 2.2929726, 4.443228, -47.517395, 20.299479, 13.048955)
+
+[node name="Booster6" parent="Boosters" unique_id=589434825 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(5, 0, 0, 0, 4.443228, -2.2929726, 0, 2.2929726, 4.443228, -62.517, 20.299, 13.049)
+
+[node name="Booster8" parent="Boosters" unique_id=128370164 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(5, 0, 0, 0, 4.5362597, -2.1029384, 0, 2.1029384, 4.5362597, 76.59028, 113.33407, 60.44001)
+
+[node name="Booster9" parent="Boosters" unique_id=1931006335 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(5, 0, 0, 0, 4.499477, -2.1805294, 0, 2.1805294, 4.499477, 87.209404, 134.82361, 15.963795)
+
 [node name="CheckManager" parent="." unique_id=371302849 instance=ExtResource("7_v0l01")]
 
 [node name="Check" parent="CheckManager" unique_id=3194843 instance=ExtResource("8_8duq7")]
@@ -489,6 +520,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 1.670953, 72.65298)
 transform = Transform3D(-0.074012555, 0, -1.498173, 0, 1.5, 0, 1.498173, 0, -0.074012555, 310.26315, 273.1115, -386.8596)
 
 [node name="Car" parent="." unique_id=1655492527 instance=ExtResource("6_ghhtt")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -49.54004, 0.9999981, 138.56586)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -49.54004, 0.9999981, 179.43834)
 
 [editable path="terrain_map_1"]

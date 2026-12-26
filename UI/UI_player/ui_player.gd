@@ -10,6 +10,9 @@ func _ready() -> void:
 		parent = get_parent()
 	else:
 		queue_free()
+	SignalBus.hide_ui.connect(hide)
+	SignalBus.show_ui.connect(show)
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://711co11yorww"]
+
+[ext_resource type="Script" uid="uid://xomfx63huss2" path="res://UI/Loading_screen/loading_screen.gd" id="1_poetl"]
+[ext_resource type="Texture2D" uid="uid://dlnopyavc3oje" path="res://UI/Loading_screen/wheel.svg" id="2_ip80w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lb7me"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_lb7me"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_poetl"]
+resource_name = "transition"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ip80w"]
+_data = {
+&"RESET": SubResource("Animation_lb7me"),
+&"transition": SubResource("Animation_poetl")
+}
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=335653617 node_paths=PackedStringArray("animation_player")]
+layer = 10
+script = ExtResource("1_poetl")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Panel" type="Panel" parent="." unique_id=215660936]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lb7me")
+
+[node name="Wheel" type="Sprite2D" parent="." unique_id=1972828766]
+visible = false
+position = Vector2(1034, 532)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_ip80w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=924711500]
+libraries/ = SubResource("AnimationLibrary_ip80w")
+autoplay = &"transition"

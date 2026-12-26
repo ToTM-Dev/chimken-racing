@@ -13,7 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_53lfh")
-intern_maps = Array[String](["res://Maps/base_map/", "res://Maps/circuit/", "res://Maps/bac_à _jouets/"])
+intern_maps = Array[String](["res://Maps/base_map/", "res://Maps/circuit/", "res://Maps/bac_à _jouets/", "res://Maps/santa's_place/"])
 
 [node name="Label" type="Label" parent="." unique_id=2113484747]
 layout_mode = 1

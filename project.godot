@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Chimckenz Racing"
 config/description=" A racing game ?"
-config/version="26.12.17.1"
+config/version="26.12.26.1"
 config/tags=PackedStringArray("combat", "course", "test")
 run/main_scene="uid://dl1vi5a1071ri"
 config/use_custom_user_dir=true
@@ -35,6 +35,8 @@ buses/default_bus_layout=""
 
 GameManager="*uid://dv0t1yurk11fj"
 PhotoManager="*uid://becshxwncv1m3"
+SceneLoader="*uid://xfs0dfmggtc8"
+SignalBus="*uid://dk1bfn5dog0xf"
 
 [display]
 
@@ -113,6 +115,35 @@ ui_accept={
 "resource_name": "",
 "device": -1,
 "button_index": 0,
+"pressure": 0.0,
+"pressed": true,
+"script": null
+)]
+}
+ui_cancel={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 16,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 4194305,
+"physical_keycode": 0,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 1,
 "pressure": 0.0,
 "pressed": true,
 "script": null
@@ -885,4 +916,4 @@ common/physics_ticks_per_second=120
 [rendering]
 
 textures/default_filters/anisotropic_filtering_level=1
-scaling_3d/scale=0.5
+scaling_3d/scale=0.75

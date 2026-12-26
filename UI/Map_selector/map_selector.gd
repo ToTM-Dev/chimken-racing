@@ -56,26 +56,26 @@ func _add_external_map() -> void:
 			_add_ui(dir.replace("_", " ").capitalize(), index, icon)
 
 
-func _add_ui(map_name : String, index : int, icon : Image = null):
-	var vbox : VBoxContainer = VBoxContainer.new()
-	var new_icon : ImageTexture
+func _add_ui(map_name: String, index: int, icon: Image = null):
+	var vbox: VBoxContainer = VBoxContainer.new()
+	var new_icon: ImageTexture
 	
 	if icon != null:
-		new_icon = ImageTexture.create_from_image(icon)
+		new_icon           = ImageTexture.create_from_image(icon)
 	else :
-		new_icon = ImageTexture.create_from_image(Image.create(959,959,false,Image.FORMAT_RGBA8))
+		new_icon           = ImageTexture.create_from_image(Image.create(959,959,false,Image.FORMAT_RGBA8))
 		
-	var rect     : TextureRect  = TextureRect.new()
+	var rect: TextureRect  = TextureRect.new()
 		
 	rect.expand_mode = TextureRect.EXPAND_FIT_HEIGHT_PROPORTIONAL
 	rect.texture = new_icon
 	vbox.add_child(rect)
 	
-	var button : NamedButton = NamedButton.new()
+	var button: Button       = Button.new()
 	button.name              = "Button_" + str(index)
 	button.text              = map_name
-	button.set_deferred("theme_override_font_sizes/font_size", 40)
-	button.connect("pressed_2", _on_map_button_pressed)
+	button.set_deferred("theme_override_font_sizes/font_size", 30)
+	button.connect("pressed", _on_map_button_pressed.bind(button.name))
 	
 	vbox.add_child(button)
 	grid_container.add_child(vbox)
@@ -84,9 +84,9 @@ func _add_ui(map_name : String, index : int, icon : Image = null):
 		button.grab_focus()
 
 
-func _on_map_button_pressed(button_name : String) -> void:
-	get_tree().change_scene_to_file(maps[int(button_name.lstrip("Button_"))])
+func _on_map_button_pressed(button_name: String) -> void:
+	SceneLoader.load_scene(maps[int(button_name.lstrip("Button_"))])
 
 
 func _on_main_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://UI/Main Menu/Main_menu.tscn")
+	SceneLoader.load_scene("res://UI/Main Menu/Main_menu.tscn")

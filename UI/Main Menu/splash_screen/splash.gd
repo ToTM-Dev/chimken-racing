@@ -5,7 +5,9 @@ extends Control
 
 func _ready() -> void:
 	animation_player.play("in_out")
-
-func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
-	# Use `load()` instead of `preload()` to avoid delaying the splash screen's appearance.
+	await animation_player.animation_finished
 	get_tree().change_scene_to_packed(load("res://UI/Main Menu/Main_menu.tscn"))
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		SceneLoader.load_scene("res://UI/Main Menu/Main_menu.tscn")
