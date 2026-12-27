@@ -1,5 +1,7 @@
 extends Node3D
 
+signal photo_taked
+
 var photo_mode   : int = 0
 var camera       : Camera3D
 var scene_camera : Camera3D
@@ -35,21 +37,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		camera.make_current()
 		camera.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-		
-		ProjectSettings.set_setting("rendering/scaling_3d/scale", 1)
 
 	if photo_mode!=1:
 		return
 	
 	if event.is_action("photo_take"):
+		var viewport_3d_scale = get_tree().root.scaling_3d_scale
+		get_tree().root.scaling_3d_scale = 1.0
 		await RenderingServer.frame_post_draw
 		take_photo(true)
+		await photo_taked
+		get_tree().root.scaling_3d_scale = viewport_3d_scale
 		photo_mode = 2
-		ProjectSettings.set_setting("rendering/scaling_3d/scale", .75)
 	
 	if event.is_action("photo_quit"):
 		photo_mode = 2
-		ProjectSettings.set_setting("rendering/scaling_3d/scale", .75)
 
 
 func _process(delta: float) -> void:
@@ -115,7 +117,7 @@ func take_photo(fullscreen : bool = true, icon_mode : bool = false):
 		var map_name : String = get_tree().current_scene.scene_file_path.split("/")[-2]
 		ss.save_png(OS.get_system_dir(OS.SYSTEM_DIR_DESKTOP) + "//cr_photos//" + date + "_" + map_name + "_photo.png")
 	
-
+	photo_taked.emit()
 
 func verify_can_photo():
 	can_photo = get_tree().current_scene.name == "Map"

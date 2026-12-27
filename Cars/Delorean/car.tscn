@@ -68,31 +68,20 @@ tire_max_turn_degrees = 3.0
 turn_input_curve = SubResource("Curve_yxayw")
 max_tilt_angle = 15.0
 
-[node name="CarBody" parent="." index="0" unique_id=363619814]
-visible = false
-
-[node name="CollisionShape3D" parent="." index="1" unique_id=1590560450]
+[node name="CollisionShape3D" parent="." index="0" unique_id=1590560450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15693164, 0.086)
 visible = false
 shape = SubResource("BoxShape3D_rslf4")
 
-[node name="CollisionShape3D2" parent="." index="2" unique_id=1734063866]
+[node name="CollisionShape3D2" parent="." index="1" unique_id=1734063866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011936188, 0.010732919, 0.79390395)
 visible = false
 shape = SubResource("BoxShape3D_ptmmi")
 
-[node name="CollisionShape3D3" parent="." index="3" unique_id=1418676173]
+[node name="CollisionShape3D3" parent="." index="2" unique_id=1418676173]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.28545213, 0.1546402)
 visible = false
 shape = SubResource("CapsuleShape3D_e6c6i")
-
-[node name="delorean" parent="." index="4" unique_id=1614049044 instance=ExtResource("2_yxayw")]
-
-[node name="Carrosserie" parent="delorean" index="0" unique_id=1918929286]
-surface_material_override/0 = SubResource("StandardMaterial3D_yxayw")
-surface_material_override/1 = SubResource("StandardMaterial3D_rslf4")
-surface_material_override/2 = SubResource("StandardMaterial3D_ptmmi")
-surface_material_override/3 = SubResource("StandardMaterial3D_e6c6i")
 
 [node name="CSGBox3D" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="0" unique_id=1627202713]
 visible = false
@@ -103,7 +92,15 @@ visible = false
 [node name="CSGBox3D2" parent="Mesh" parent_id_path=PackedInt32Array(896414890) index="2" unique_id=1046380320]
 visible = false
 
-[node name="WheelFL" parent="." index="6" unique_id=333407906 node_paths=PackedStringArray("replace_wheel")]
+[node name="delorean" parent="." index="4" unique_id=1614049044 instance=ExtResource("2_yxayw")]
+
+[node name="Carrosserie" parent="delorean" index="0" unique_id=1918929286]
+surface_material_override/0 = SubResource("StandardMaterial3D_yxayw")
+surface_material_override/1 = SubResource("StandardMaterial3D_rslf4")
+surface_material_override/2 = SubResource("StandardMaterial3D_ptmmi")
+surface_material_override/3 = SubResource("StandardMaterial3D_e6c6i")
+
+[node name="WheelFL" parent="." index="5" unique_id=333407906 node_paths=PackedStringArray("replace_wheel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.40535975, -1.0984094)
 replace_wheel = NodePath("../delorean/FL")
 spring_strength = 800.0
@@ -121,7 +118,7 @@ visible = false
 [node name="ShapeCast3D" parent="WheelFL" index="1" unique_id=467971142]
 shape = SubResource("CylinderShape3D_ptmmi")
 
-[node name="WheelFR" parent="." index="7" unique_id=1360469805 node_paths=PackedStringArray("replace_wheel")]
+[node name="WheelFR" parent="." index="6" unique_id=1360469805 node_paths=PackedStringArray("replace_wheel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.40535975, -1.0984094)
 replace_wheel = NodePath("../delorean/FR")
 spring_strength = 800.0
@@ -139,7 +136,7 @@ visible = false
 [node name="ShapeCast3D" parent="WheelFR" index="1" unique_id=29307056]
 shape = SubResource("CylinderShape3D_e6c6i")
 
-[node name="WheelRL" parent="." index="8" unique_id=39870112 node_paths=PackedStringArray("replace_wheel")]
+[node name="WheelRL" parent="." index="7" unique_id=39870112 node_paths=PackedStringArray("replace_wheel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67934775, -0.405, 1.2646073)
 replace_wheel = NodePath("../delorean/RL")
 spring_strength = 800.0
@@ -156,7 +153,7 @@ visible = false
 [node name="ShapeCast3D" parent="WheelRL" index="1" unique_id=853643827]
 shape = SubResource("CylinderShape3D_tqo20")
 
-[node name="WheelRR" parent="." index="9" unique_id=2103998039 node_paths=PackedStringArray("replace_wheel")]
+[node name="WheelRR" parent="." index="8" unique_id=2103998039 node_paths=PackedStringArray("replace_wheel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.679, -0.405, 1.2646073)
 replace_wheel = NodePath("../delorean/RR")
 spring_strength = 800.0
@@ -173,7 +170,7 @@ visible = false
 [node name="ShapeCast3D" parent="WheelRR" index="1" unique_id=1272811940]
 shape = SubResource("CylinderShape3D_4j6b3")
 
-[node name="CameraPivot" parent="." index="11" unique_id=770143845]
+[node name="CameraPivot" parent="." index="10" unique_id=770143845]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="Camera3D4" parent="CameraPivot" index="0" unique_id=641400470]
@@ -188,7 +185,7 @@ transform = Transform3D(0.9993284, 0.0076186555, -0.035842955, 0, 0.9781476, 0.2
 [node name="Camera3D2" parent="CameraPivot" index="4" unique_id=1052702862]
 transform = Transform3D(0.9993283, 0.0060653132, -0.036138255, 5.820766e-11, 0.9862065, 0.16552122, 0.036643703, -0.16541012, 0.98554385, -1.0040625, 4.6151867, 9.076736)
 
-[node name="UiPlayer" parent="." index="12" unique_id=932665573]
+[node name="UiPlayer" parent="." index="11" unique_id=932665573]
 visible = false
 
 [editable path="delorean"]

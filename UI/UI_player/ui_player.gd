@@ -1,12 +1,12 @@
 extends Control
 
 @onready var label: Label = $Label
-var parent : RigidBody3D
+var parent : RaycastCar
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if get_parent() is RigidBody3D or get_parent() is RaycastCar:
+	if get_parent() is RaycastCar:
 		parent = get_parent()
 	else:
 		queue_free()
@@ -17,5 +17,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	visible = true
-	label.text = "Speed = " + str(round(parent.linear_velocity.dot(-parent.global_basis.z.normalized())))
+	label.text = "Speed = " + str(round(parent.speed))
+	

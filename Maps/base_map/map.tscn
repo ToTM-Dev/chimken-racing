@@ -511,6 +511,15 @@ transform = Transform3D(5, 0, 0, 0, 4.5362597, -2.1029384, 0, 2.1029384, 4.53625
 [node name="Booster9" parent="Boosters" unique_id=1931006335 instance=ExtResource("13_o2jfm")]
 transform = Transform3D(5, 0, 0, 0, 4.499477, -2.1805294, 0, 2.1805294, 4.499477, 87.209404, 134.82361, 15.963795)
 
+[node name="Booster10" parent="Boosters" unique_id=1593518699 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(-6.7249565, 0, 4.3330083, 0, 8, 0, -4.3330083, 0, -6.7249565, -200.60794, 215.03271, -176.65092)
+
+[node name="Booster11" parent="Boosters" unique_id=779715677 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(-7.9001193, 0, 6.130914, 0, 10, 0, -6.130914, 0, -7.9001193, -321.34628, 78.124985, -165.52396)
+
+[node name="Booster12" parent="Boosters" unique_id=617549717 instance=ExtResource("13_o2jfm")]
+transform = Transform3D(-2.2215934, -2.4026687, -3.780436, -1.1304007, 4.383996, -2.1219761, 4.334365, -0.08815204, -2.4910862, 361.4153, 286.0996, -364.7954)
+
 [node name="CheckManager" parent="." unique_id=371302849 instance=ExtResource("7_v0l01")]
 
 [node name="Check" parent="CheckManager" unique_id=3194843 instance=ExtResource("8_8duq7")]
@@ -521,5 +530,8 @@ transform = Transform3D(-0.074012555, 0, -1.498173, 0, 1.5, 0, 1.498173, 0, -0.0
 
 [node name="Car" parent="." unique_id=1655492527 instance=ExtResource("6_ghhtt")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -49.54004, 0.9999981, 179.43834)
+max_speed = 200.0
+tire_max_turn_degrees = 6.0
+max_tilt_angle = 25.0
 
 [editable path="terrain_map_1"]

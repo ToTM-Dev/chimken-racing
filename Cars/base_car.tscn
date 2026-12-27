@@ -20,8 +20,6 @@ point_count = 3
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_yr0gn"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_cvvvs"]
 size = Vector3(3.3178406, 1, 4.9682617)
 
@@ -80,11 +78,6 @@ max_speed = 200.0
 accel_curve = SubResource("Curve_awf2f")
 turn_input_curve = SubResource("Curve_yxayw")
 skid_marks = [NodePath("SkidMarks/GPUParticles3D"), NodePath("SkidMarks/GPUParticles3D2"), NodePath("SkidMarks/GPUParticles3D3"), NodePath("SkidMarks/GPUParticles3D4")]
-
-[node name="CarBody" type="MeshInstance3D" parent="." unique_id=363619814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010396004, 0.57535523, 0.5141786)
-mesh = SubResource("PlaceholderMesh_yr0gn")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1590560450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.372, 0.026383042)
