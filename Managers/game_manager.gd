@@ -1,6 +1,7 @@
 extends Node
 
 var in_pause_menu: bool = false
+var active_environement : Environment = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -18,5 +19,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		in_pause_menu = false
 
 func _on_current_scene_changed():
+	SettingsManager.apply_settings()
 	if get_tree().current_scene.name == "Map":
 		SignalBus.show_ui.emit()
+		
+		if get_tree().current_scene.get_child(1) is WorldEnvironment:
+			active_environement = get_tree().current_scene.get_child(1).environment
+		else:
+			active_environement = null

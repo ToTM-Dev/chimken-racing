@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Chimckenz Racing"
 config/description=" A racing game ?"
-config/version="26.12.26.1"
+config/version="27.01.02.1"
 config/tags=PackedStringArray("combat", "course", "test")
 run/main_scene="uid://dl1vi5a1071ri"
 config/use_custom_user_dir=true
@@ -33,10 +33,11 @@ buses/default_bus_layout=""
 
 [autoload]
 
-GameManager="*uid://dv0t1yurk11fj"
-PhotoManager="*uid://becshxwncv1m3"
+SettingsManager="*uid://e3swfs0j5qny"
 SceneLoader="*uid://xfs0dfmggtc8"
 SignalBus="*uid://dk1bfn5dog0xf"
+GameManager="*uid://dv0t1yurk11fj"
+PhotoManager="*uid://becshxwncv1m3"
 
 [display]
 
@@ -168,6 +169,13 @@ accelerate={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 5,
+"axis_value": 1.0,
+"script": null
 ), Object(InputEventJoypadButton,
 "resource_local_to_scene": false,
 "resource_name": "",
@@ -175,13 +183,6 @@ accelerate={
 "button_index": 1,
 "pressure": 0.0,
 "pressed": true,
-"script": null
-), Object(InputEventJoypadMotion,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"axis": 5,
-"axis_value": 1.0,
 "script": null
 )]
 }

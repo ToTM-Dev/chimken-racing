@@ -2,29 +2,30 @@ extends RigidBody3D
 class_name RaycastCar
 
 @export_group("Car physics properties")
-@export var wheels                : Array[RaycastWheel] 
-@export var acceleration          : float = 30
-@export var max_speed             : float = 60.0
-@export var accel_curve           : Curve
-@export var tire_turn_speed       : float = 2
+@export var wheels: Array[RaycastWheel] 
+@export var acceleration: float = 30
+@export var max_speed: float = 60.0
+@export var accel_curve: Curve
+@export var tire_turn_speed: float = 2
 @export var tire_max_turn_degrees : float = 20
-@export var turn_input_curve      : Curve
-@export var skid_marks            : Array[GPUParticles3D]
-@export var max_tilt_angle        : float = 10
+@export var turn_input_curve: Curve
+@export var skid_marks: Array[GPUParticles3D]
+@export var max_tilt_angle: float = 10
 
-@onready var gravity              : float             = ProjectSettings.get_setting("physics/3d/default_gravity")
-@onready var total_wheels         : float             = wheels.size()
+@onready var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+@onready var total_wheels: float = wheels.size()
 
-var initial_pos                   : Vector3 = Vector3.ZERO
-var initial_rot                   : Vector3 = Vector3.ZERO
-var motor_input                   : float = 0
-var speed                         : float = 0.0
-var hand_break                    : bool  = false
-var is_slipping                   : bool  = false
-var is_braking                    : bool  = false
-var grounded                      : bool  = false
-var turn_input                    : float = 0
-var controller_connected          : bool  = false
+var initial_pos: Vector3 = Vector3.ZERO
+var initial_rot: Vector3 = Vector3.ZERO
+var motor_input: float = 0
+var speed: float = 0.0
+var hand_break: bool  = false
+var is_slipping: bool  = false
+var is_braking: bool  = false
+var grounded: bool  = false
+var turn_input: float = 0
+var turn_offset: float = 0.0
+var controller_connected: bool  = false
 
 func _ready() -> void:
 	if Input.get_connected_joypads().size() > 0:
@@ -32,14 +33,17 @@ func _ready() -> void:
 	initial_pos = global_position
 	initial_rot = global_rotation
 	
+	Input.joy_connection_changed.connect(_on_input_joy_connection_changed)
 
 func _unhandled_input(event: InputEvent) -> void:
 	
-	if event.is_action_pressed("handbreak") and turn_input and speed>=20:
+	if event.is_action_pressed("handbreak") and absf(turn_input)>0.45 and speed>=20:
 		hand_break = true
 		is_slipping = true
+		turn_offset = sign(turn_input) * 0.1
 	elif  event.is_action_released("handbreak"):
 		hand_break = false
+		turn_offset = 0.0
 	
 	
 	if event.is_action_pressed("brake"):
@@ -67,8 +71,13 @@ func _basic_steering_rotation(wheel : RaycastWheel, delta : float) -> void:
 			wheel.rotation.y = wheel.rotation.y + turn_input * delta
 			wheel.rotation.y = clampf(wheel.rotation.y , deg_to_rad(-tire_max_turn_degrees), deg_to_rad(tire_max_turn_degrees))
 		else:
-			wheel.rotation.y = move_toward(wheel.rotation.y, 0, tire_turn_speed * delta)
+			wheel.rotation.y = move_toward(wheel.rotation.y, 0, tire_turn_speed * 0.1 * delta)
 	else:
+		turn_input += turn_offset
+		if turn_offset > 0:
+			turn_input = maxf(turn_input, -0.1)
+		if turn_offset < 0:
+			turn_input = minf(turn_input, 0.1)
 		wheel.rotation.y = turn_input * deg_to_rad(tire_max_turn_degrees)
 
 
@@ -138,5 +147,11 @@ func  _physics_process(_delta: float) -> void:
 		global_position  = initial_pos
 		global_rotation  = initial_rot
 
+
 func _get_point_velocity(point:Vector3) -> Vector3:
 	return linear_velocity + angular_velocity.cross(point - to_global(center_of_mass))
+
+
+func _on_input_joy_connection_changed(_device: int, _connected: bool) -> void:
+	if Input.get_connected_joypads().size() > 0:
+		controller_connected = true

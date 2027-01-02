@@ -3,12 +3,37 @@
 [ext_resource type="Script" uid="uid://ngjp8cryaynd" path="res://playground element/Check/Check_manager.gd" id="1_b68lv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_d85po"]
-font_size = 79
+font_size = 55
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
 
-[node name="CheckManager" type="Node3D" unique_id=1079235231]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fwwva"]
+bg_color = Color(0.24840033, 0.24840012, 0.24840015, 0.53333336)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kog4e"]
+bg_color = Color(0.68498576, 0.9628547, 0.39913547, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_bottom = 4
+border_color = Color(0.7084236, 0.8459161, 0.6891543, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 8
+
+[node name="CheckManager" type="Node3D" unique_id=1079235231 node_paths=PackedStringArray("time_label", "progress_bar", "ui")]
 script = ExtResource("1_b68lv")
+time_label = NodePath("Control/TimeLabel")
+progress_bar = NodePath("Control/ProgressBar")
+ui = NodePath("Control")
 
 [node name="Control" type="Control" parent="." unique_id=498734418]
 layout_mode = 3
@@ -17,14 +42,43 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
-[node name="Label" type="Label" parent="Control" unique_id=1051200641]
+[node name="TimeLabel" type="Label" parent="Control" unique_id=1051200641]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -23.0
-offset_right = 40.0
+offset_left = 18.0
+offset_top = -155.0
+offset_right = 178.0
 grow_vertical = 0
 text = "Time :"
 label_settings = SubResource("LabelSettings_d85po")
+
+[node name="LapLabel" type="Label" parent="Control" unique_id=2098078903]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -90.0
+offset_right = 394.0
+grow_vertical = 0
+text = "Lap : 1/1"
+label_settings = SubResource("LabelSettings_d85po")
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=1954128339]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 528.0
+offset_top = 564.0
+offset_right = 1028.0
+offset_bottom = 591.0
+grow_horizontal = 2
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_fwwva")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kog4e")
+show_percentage = false

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx48cqa6xdrw3"]
 
 [ext_resource type="Script" uid="uid://dyxucl3iuvx3d" path="res://playground element/Check/check.gd" id="1_27twi"]
-[ext_resource type="PackedScene" uid="uid://hasr3xy1p7el" path="res://playground element/Check/circle_check.glb" id="1_k4rhv"]
+[ext_resource type="PackedScene" uid="uid://hasr3xy1p7el" path="res://playground element/Check/Models/circle_check.glb" id="1_k4rhv"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_xxfff"]
 top_radius = 16.0

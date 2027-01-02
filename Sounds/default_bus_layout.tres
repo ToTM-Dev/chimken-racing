@@ -8,5 +8,7 @@ hipass = 0.78
 wet = 0.54
 
 [resource]
+bus/0/mute = true
+bus/0/volume_db = -0.17049217
 bus/0/effect/0/effect = SubResource("AudioEffectReverb_j3pel")
 bus/0/effect/0/enabled = true

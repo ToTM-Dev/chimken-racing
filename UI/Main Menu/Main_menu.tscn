@@ -19,6 +19,9 @@ sky_material = SubResource("ProceduralSkyMaterial_kf4xf")
 background_mode = 2
 sky = SubResource("Sky_xgrit")
 tonemap_mode = 2
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.6228438, 0.53561014, 0.40969107, 1)
@@ -28,19 +31,33 @@ volumetric_fog_density = 0.0242
 volumetric_fog_albedo = Color(0.8713276, 0.8461366, 0.92515326, 1)
 volumetric_fog_anisotropy = -0.49
 volumetric_fog_sky_affect = 0.83
+adjustment_enabled = true
+adjustment_brightness = 0.9
+adjustment_contrast = 1.205
+adjustment_saturation = 1.07
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ljys0"]
 albedo_color = Color(0.50140655, 0.5014065, 0.5014065, 1)
 
 [sub_resource type="Gradient" id="Gradient_bxr2w"]
-colors = PackedColorArray(0, 0, 0, 0.49019608, 1, 1, 1, 0)
+interpolation_mode = 2
+colors = PackedColorArray(0.53, 0.38866666, 0.318, 0.19607843, 0.70532143, 0.16974545, 0.33539036, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_kf4xf"]
 gradient = SubResource("Gradient_bxr2w")
+width = 1124
+
+[sub_resource type="Gradient" id="Gradient_27vru"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 0.19607843, 0.9882625, 0.8274107, 0.85215604, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xgrit"]
+gradient = SubResource("Gradient_27vru")
+width = 1117
 
 [sub_resource type="LabelSettings" id="LabelSettings_bxr2w"]
-font_size = 106
-font_color = Color(0.49, 0.33973336, 0.26459998, 0.7176471)
+font_size = 140
+font_color = Color(0.49, 0.33973336, 0.26459998, 0.18431373)
 outline_size = 6
 
 [sub_resource type="Animation" id="Animation_g7cx6"]
@@ -104,6 +121,42 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(1400, 453)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/UI/Main/VersionLabel:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(15, 650)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/UI/Main/VersionLabel:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/UI/Main/VersionLabel:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_vbv8a"]
@@ -183,9 +236,45 @@ tracks/5/keys = {
 "method": &"grab_focus"
 }]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/UI/Main/VersionLabel:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 0.26666668, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 650), Vector2(15, 600), Vector2(15, 600), Vector2(15, 610)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/UI/Main/VersionLabel:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.2, 0.33333334, 0.36666667, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.40840704496667274, -0.40840704496667274, 0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/UI/Main/VersionLabel:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.2, 0.36666667, 0.43333334, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(0.13869627, 1.2745613, 0.18301077, 1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(0.7, 0.7), Vector2(1.4, 1.4), Vector2(1.4, 1.4), Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_kf4xf"]
-resource_name = "in_2"
+resource_name = "in_3"
 length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -249,6 +338,42 @@ tracks/4/keys = {
 "method": &"grab_focus"
 }]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/UI/Main/VersionLabel:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.2, 0.26666668, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 650), Vector2(15, 600), Vector2(15, 600), Vector2(15, 610)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/UI/Main/VersionLabel:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.2, 0.33333334, 0.36666667, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.40840704496667274, -0.40840704496667274, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/UI/Main/VersionLabel:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.2, 0.36666667, 0.43333334, 0.5, 0.56666666),
+"transitions": PackedFloat32Array(0.13869627, 1.2745613, 0.18301077, 1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(0.7, 0.7), Vector2(1.4, 1.4), Vector2(1.4, 1.4), Vector2(1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dt2ja"]
 _data = {
@@ -257,13 +382,13 @@ _data = {
 &"in_2": SubResource("Animation_kf4xf")
 }
 
-[node name="MainMenu" type="Node3D" unique_id=1329317796 node_paths=PackedStringArray("animation_player", "buttons")]
+[node name="MainMenu" type="Node3D" unique_id=1329317796 node_paths=PackedStringArray("version_label", "animation_player", "buttons")]
 script = ExtResource("1_vbv8a")
+version_label = NodePath("CanvasLayer/UI/Main/VersionLabel")
 animation_player = NodePath("CanvasLayer/UI/AnimationPlayer")
 buttons = [NodePath("CanvasLayer/UI/Main/StartButton"), NodePath("CanvasLayer/UI/Main/OptionButton"), NodePath("CanvasLayer/UI/Main/QuitButton")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1474204574]
-process_mode = 4
 environment = SubResource("Environment_27vru")
 
 [node name="3d Ojects" type="Node3D" parent="." unique_id=1246577046]
@@ -306,7 +431,7 @@ shadow_enabled = true
 transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -10.617628, 6.6574726, 2.3296847)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1713155793]
-transform = Transform3D(-0.44775915, -0.06859864, -0.8915189, 0, 0.9970527, -0.07671903, 0.8941542, -0.034351647, -0.44643947, -4.6813726, 0.6765275, -0.5986848)
+transform = Transform3D(-0.4477592, -0.06859868, -0.891519, 0, 0.9970527, -0.07671907, 0.8941542, -0.034351666, -0.44643947, -4.681369, 0.676527, -0.5986724)
 current = true
 fov = 75.1
 size = 15.197
@@ -332,6 +457,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture1D_kf4xf")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/UI" unique_id=1080714101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_xgrit")
 
 [node name="Main" type="Control" parent="CanvasLayer/UI" unique_id=1260487336]
 layout_mode = 1
@@ -374,7 +508,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 824.0
 offset_top = 23.0
-offset_right = 1074.0004
+offset_right = 1073.9998
 offset_bottom = 83.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -386,7 +520,7 @@ text = "Start Game"
 layout_mode = 0
 offset_left = 1400.0
 offset_top = 415.0
-offset_right = 1510.0001
+offset_right = 1510.0
 offset_bottom = 446.0
 focus_neighbor_top = NodePath("../StartButton")
 focus_neighbor_bottom = NodePath("../QuitButton")
@@ -401,7 +535,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 824.0
 offset_top = 129.0
-offset_right = 951.0001
+offset_right = 950.9995
 offset_bottom = 169.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -409,62 +543,18 @@ focus_neighbor_top = NodePath("../OptionButton")
 theme_override_font_sizes/font_size = 16
 text = "Quit Game"
 
-[node name="Main2" type="Control" parent="CanvasLayer/UI" unique_id=293703475]
-visible = false
+[node name="VersionLabel" type="Label" parent="CanvasLayer/UI/Main" unique_id=1320603122]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="CanvasLayer/UI/Main2" unique_id=1506611808]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -416.0
-offset_top = 53.0
-offset_right = 403.0
-offset_bottom = 199.0
-grow_horizontal = 2
-text = "Chimken Racing"
-label_settings = SubResource("LabelSettings_bxr2w")
-horizontal_alignment = 1
-
-[node name="StartButton" type="Button" parent="CanvasLayer/UI/Main2" unique_id=1055806884]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 153.0
-offset_top = 23.0
-offset_right = 403.0
-offset_bottom = 83.0
-grow_horizontal = 2
-grow_vertical = 2
-focus_neighbor_bottom = NodePath("../QuitButton")
-theme_override_font_sizes/font_size = 31
-text = "Start Game"
-
-[node name="QuitButton" type="Button" parent="CanvasLayer/UI/Main2" unique_id=1597032277]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 298.0
-offset_top = 97.0
-offset_right = 398.0
-offset_bottom = 137.0
-grow_horizontal = 2
-grow_vertical = 2
-focus_neighbor_top = NodePath("../StartButton")
-theme_override_font_sizes/font_size = 16
-text = "Quit Game"
+offset_left = 15.0
+offset_top = 2.0
+offset_right = 155.0
+offset_bottom = 25.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Version 27.01.01.1"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI" unique_id=1579527033]
 root_node = NodePath("../../..")
@@ -473,4 +563,3 @@ autoplay = &"in"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=603978385]
 stream = ExtResource("5_kf4xf")
-autoplay = true

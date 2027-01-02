@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ck6iwjhs0rhgq"
-path="res://.godot/imported/santa's_place_map.glb-9b8faa3588bce1a7ea33b6fa356b11d9.scn"
+uid="uid://hasr3xy1p7el"
+path="res://.godot/imported/circle_check.glb-a05b8ae8c9cc9573e78724721f43f317.scn"
 
 [deps]
 
-source_file="res://Maps/santa's_place/santa's_place_map.glb"
-dest_files=["res://.godot/imported/santa's_place_map.glb-9b8faa3588bce1a7ea33b6fa356b11d9.scn"]
+source_file="res://playground element/Check/Models/circle_check.glb"
+dest_files=["res://.godot/imported/circle_check.glb-a05b8ae8c9cc9573e78724721f43f317.scn"]
 
 [params]
 
@@ -40,7 +40,16 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"nodes": {
+"PATH:Cube_007": {
+"generate/physics": true
+},
+"PATH:Cube_009": {
+"generate/physics": true
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+gltf/texture_map_mode=0

@@ -1,8 +1,7 @@
 extends Control
 
 
-@onready var grid_container: HFlowContainer = $GridContainer
-
+@export var container: Container
 @export var intern_maps : Array[String]
 
 var maps_dir_path : String = ""
@@ -12,6 +11,13 @@ var maps : Array = []
 func _ready() -> void:
 	_import_intern_maps()
 	
+	await get_tree().create_timer(0.5).timeout
+	for child in container.get_children():
+		if child is Control:
+			var tween: Tween = child.create_tween()
+			child.pivot_offset_ratio = Vector2(0.5,0.5)
+			tween.tween_property(child,"modulate", Color.from_rgba8(255, 255, 255, 255), 1.5)
+			await get_tree().create_timer(0.1).timeout
 
 func _import_intern_maps():
 	for map_path in intern_maps:
@@ -59,29 +65,36 @@ func _add_external_map() -> void:
 func _add_ui(map_name: String, index: int, icon: Image = null):
 	var vbox: VBoxContainer = VBoxContainer.new()
 	var new_icon: ImageTexture
+	var img_size: int = 50
 	
 	if icon != null:
+		icon.resize(5 * img_size, 6 * img_size)
 		new_icon           = ImageTexture.create_from_image(icon)
 	else :
-		new_icon           = ImageTexture.create_from_image(Image.create(959,959,false,Image.FORMAT_RGBA8))
+		var new_img = Image.create(6*img_size, 5*img_size, false, Image.FORMAT_RGBA8)
+		new_icon           = ImageTexture.create_from_image(new_img)
 		
 	var rect: TextureRect  = TextureRect.new()
 		
-	rect.expand_mode = TextureRect.EXPAND_FIT_HEIGHT_PROPORTIONAL
+	#rect.expand_mode = TextureRect.EXPAND_FIT_HEIGHT_PROPORTIONAL
 	rect.texture = new_icon
 	vbox.add_child(rect)
 	
 	var button: Button       = Button.new()
 	button.name              = "Button_" + str(index)
 	button.text              = map_name
-	button.set_deferred("theme_override_font_sizes/font_size", 30)
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.set_deferred("theme_override_font_sizes/font_size", 20)
 	button.connect("pressed", _on_map_button_pressed.bind(button.name))
 	
 	vbox.add_child(button)
-	grid_container.add_child(vbox)
+	
+	vbox.modulate = Color.from_rgba8(255, 255, 255, 0)
+	container.add_child(vbox)
 	
 	if index == 0:
 		button.grab_focus()
+	
 
 
 func _on_map_button_pressed(button_name: String) -> void:

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cdaiuxuyuelul"
-path="res://.godot/imported/map.glb-9378e8b76b1cd37625c6882b141edd14.scn"
+uid="uid://ck6iwjhs0rhgq"
+path="res://.godot/imported/santa's_place_map.glb-66329a3d698bf5db6cd7ea99db2e67e0.scn"
 
 [deps]
 
-source_file="res://Maps/bac_à _jouets/map.glb"
-dest_files=["res://.godot/imported/map.glb-9378e8b76b1cd37625c6882b141edd14.scn"]
+source_file="res://Maps/air_ride/santa's_place_map.glb"
+dest_files=["res://.godot/imported/santa's_place_map.glb-66329a3d698bf5db6cd7ea99db2e67e0.scn"]
 
 [params]
 

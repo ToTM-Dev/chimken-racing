@@ -45,7 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var viewport_3d_scale = get_tree().root.scaling_3d_scale
 		get_tree().root.scaling_3d_scale = 1.0
 		await RenderingServer.frame_post_draw
-		take_photo(true)
+		take_photo(false, true)
 		await photo_taked
 		get_tree().root.scaling_3d_scale = viewport_3d_scale
 		photo_mode = 2

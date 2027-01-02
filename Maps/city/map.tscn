@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cj47c4v0j4dtn"]
+
+[ext_resource type="Texture2D" uid="uid://cgfkq7nmcpmr" path="res://assets/Skys/DaySkyHDRI063B_1K_TONEMAPPED.jpg" id="1_1vay7"]
+[ext_resource type="PackedScene" uid="uid://diemwvf86nmr6" path="res://Maps/city/cherbourg.glb" id="3_282u4"]
+[ext_resource type="PackedScene" uid="uid://ccdj0g26mu5re" path="res://playground element/Booster/booster.tscn" id="9_6rdfp"]
+[ext_resource type="PackedScene" uid="uid://bnt84ut1m1rf1" path="res://playground element/Check/Check_manager.tscn" id="10_slc64"]
+[ext_resource type="PackedScene" uid="uid://ctvak4xyywgph" path="res://playground element/Check/Fence_check.tscn" id="11_0ejr2"]
+[ext_resource type="PackedScene" uid="uid://dx48cqa6xdrw3" path="res://playground element/Check/Circle_check.tscn" id="12_d5mha"]
+[ext_resource type="PackedScene" uid="uid://djlxojx64bs13" path="res://Cars/Delorean/car.tscn" id="13_auqn8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtqlw"]
+sky_cover = ExtResource("1_1vay7")
+ground_bottom_color = Color(0.20608106, 0.4175913, 0.16878164, 1)
+ground_horizon_color = Color(0.41386926, 0.62506866, 0.53452516, 1)
+
+[sub_resource type="Sky" id="Sky_rnapq"]
+sky_material = SubResource("ProceduralSkyMaterial_rtqlw")
+
+[sub_resource type="Environment" id="Environment_1p2cn"]
+background_mode = 2
+sky = SubResource("Sky_rnapq")
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.45490348, 0.5593523, 0.6966956, 1)
+fog_density = 0.6524
+fog_sky_affect = 0.404
+fog_height = -15.0
+fog_height_density = 0.2119
+fog_depth_curve = 2.0705302
+fog_depth_begin = 116.0
+fog_depth_end = 380.9
+volumetric_fog_density = 0.005
+adjustment_saturation = 1.17
+
+[node name="Map" type="Node3D" unique_id=1606657876]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1750325627]
+transform = Transform3D(0.030628324, -0.8967381, 0.44150048, 0.20424399, 0.43800262, 0.8754645, -0.9784407, 0.06335983, 0.19656867, 0, 0, 0)
+light_color = Color(0.96099514, 0.78120536, 0.70345837, 1)
+light_bake_mode = 1
+shadow_enabled = true
+shadow_reverse_cull_face = true
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.115
+directional_shadow_split_3 = 1.0
+directional_shadow_max_distance = 233.1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1105086544]
+environment = SubResource("Environment_1p2cn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1873587678]
+
+[node name="cherbourg" parent="." unique_id=207332712 instance=ExtResource("3_282u4")]
+
+[node name="CheckManager" parent="." unique_id=1079235231 instance=ExtResource("10_slc64")]
+
+[node name="Check" parent="CheckManager" unique_id=292906813 instance=ExtResource("11_0ejr2")]
+transform = Transform3D(0.97975856, 0, -0.20018275, 0, 1, 0, 0.20018275, 0, 0.97975856, 20.678864, 2.5314279, 126.63205)
+
+[node name="Check2" parent="CheckManager" unique_id=1957344104 instance=ExtResource("12_d5mha")]
+transform = Transform3D(1.2194232, 0, 1.5852467, 0, 2, 0, -1.5852467, 0, 1.2194232, -559.00006, 17.045776, -294.75143)
+
+[node name="Check3" parent="CheckManager" unique_id=1996933730 instance=ExtResource("11_0ejr2")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -1310.4233, 2.4120555, -139.5658)
+
+[node name="Check4" parent="CheckManager" unique_id=1928796605 instance=ExtResource("11_0ejr2")]
+transform = Transform3D(0.011534084, 0, 0.7499113, 0, 0.75, 0, -0.7499113, 0, 0.011534084, -472.84805, 8.177739, 269.37152)
+
+[node name="Check5" parent="CheckManager" unique_id=1710252155 instance=ExtResource("11_0ejr2")]
+transform = Transform3D(1.0104891, 0, -0.64723396, 0, 1.2, 0, 0.64723396, 0, 1.0104891, -2.1971512, 2.5314283, 220.06699)
+
+[node name="Boosters" type="Node3D" parent="." unique_id=1650714619]
+
+[node name="Booster" parent="Boosters" unique_id=1622462167 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-5, 0, -4.371139e-07, 0, 5, 0, 4.371139e-07, 0, -5, -1333.3877, -0.023152635, -30.918987)
+
+[node name="Booster2" parent="Boosters" unique_id=249794975 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-5, 0, -4.371139e-07, 0, 5, 0, 4.371139e-07, 0, -5, -1340.5358, 0.09161578, 98.573845)
+
+[node name="Booster3" parent="Boosters" unique_id=1777877250 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-2.1855695e-07, 0, -5, 0, 5, 0, 5, 0, -2.1855695e-07, -1149.6632, 0.12500763, 304.78214)
+
+[node name="Booster4" parent="Boosters" unique_id=1712034178 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-0.2828584, 0, 7.994998, 0, 8, 0, -7.994998, 0, -0.2828584, -258.31995, 0.12499237, 39.6043)
+
+[node name="Booster5" parent="Boosters" unique_id=1848353959 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(7.9250126, 0, 1.0927823, 0, 8, 0, -1.0927823, 0, 7.9250126, -514.4204, 0.12499237, -189.04698)
+
+[node name="Booster6" parent="Boosters" unique_id=627030588 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-3.3215294, 0, 3.7373042, 0, 5, 0, -3.7373042, 0, -3.3215294, -754.66943, 0.12498474, -305.3254)
+
+[node name="Booster7" parent="Boosters" unique_id=1004935086 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-4.341211, 0, 2.4807029, 0, 5, 0, -2.4807029, 0, -4.341211, -841.80634, 0.125, -256.92902)
+
+[node name="Booster8" parent="Boosters" unique_id=1811735211 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-3.8469722, 0, 3.1938696, 0, 5, 0, -3.1938696, 0, -3.8469722, -863.9777, 0.125, -180.02785)
+
+[node name="Booster9" parent="Boosters" unique_id=266273863 instance=ExtResource("9_6rdfp")]
+transform = Transform3D(-0.570593, 0, -4.9673357, 0, 5, 0, 4.9673357, 0, -0.570593, -422.71426, 6.0072827, 274.17975)
+
+[node name="Car" parent="." unique_id=1655492527 instance=ExtResource("13_auqn8")]
+transform = Transform3D(0.89489585, 0, -0.44627488, 0, 0.99999994, 0, 0.44627488, 0, 0.89489585, 11.16473, 2.674405, 196.49303)
+max_tilt_angle = 40.0

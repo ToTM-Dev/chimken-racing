@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ctvak4xyywgph"]
 
 [ext_resource type="Script" uid="uid://dyxucl3iuvx3d" path="res://playground element/Check/check.gd" id="1_y2he3"]
-[ext_resource type="PackedScene" uid="uid://c0d7jlyr2wl2k" path="res://playground element/Check/fence.glb" id="2_hqcd7"]
+[ext_resource type="PackedScene" uid="uid://c0d7jlyr2wl2k" path="res://playground element/Check/Models/fence.glb" id="2_hqcd7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_xp8mm"]
 size = Vector3(34, 1, 17)

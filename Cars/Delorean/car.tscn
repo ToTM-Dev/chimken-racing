@@ -62,7 +62,6 @@ radius = 0.3
 
 [node name="Car" unique_id=1687239258 instance=ExtResource("1_5yujh")]
 gravity_scale = 9.0
-max_speed = 180.0
 accel_curve = SubResource("Curve_rslf4")
 tire_max_turn_degrees = 3.0
 turn_input_curve = SubResource("Curve_yxayw")
@@ -187,5 +186,8 @@ transform = Transform3D(0.9993283, 0.0060653132, -0.036138255, 5.820766e-11, 0.9
 
 [node name="UiPlayer" parent="." index="11" unique_id=932665573]
 visible = false
+
+[node name="ItemHandler" parent="." index="12" unique_id=1333330732]
+jump_enable = true
 
 [editable path="delorean"]

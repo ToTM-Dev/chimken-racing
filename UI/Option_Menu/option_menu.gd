@@ -22,8 +22,14 @@ func _ready() -> void:
 		button.pressed.connect(_on_button_pressed.bind(button.name))
 	
 	for checkbox in check_boxes:
-		if checkbox.name == "FullscreenCheckBox":
-			checkbox.button_pressed = (DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+		match checkbox.name:
+			"FullscreenCheckBox":
+				checkbox.button_pressed = SettingsManager.fullscreen_enable
+			"SSAOCheckBox":
+				checkbox.button_pressed = SettingsManager.ssao_enable
+			"FogCheckBox":
+				checkbox.button_pressed = SettingsManager.fog_enable
+		
 		checkbox.toggled.connect(_on_checkbox_toggled.bind(checkbox.name))
 	
 	for slider in sliders:
@@ -39,6 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if active_menu == Menus.MAIN:
 			_quit()
 		elif active_menu == Menus.GRAPHICS:
+			SettingsManager.apply_settings()
 			animation_player.play_backwards("graphics_transition")
 			await animation_player.animation_finished
 			active_menu = Menus.MAIN
@@ -50,6 +57,7 @@ func _on_button_pressed(_button_name: String) -> void:
 		"ReturnButton1":
 			_quit()
 		"ReturnButton2":
+			SettingsManager.apply_settings()
 			animation_player.play_backwards("graphics_transition")
 			await animation_player.animation_finished
 			active_menu = Menus.MAIN
@@ -62,11 +70,11 @@ func _on_button_pressed(_button_name: String) -> void:
 func _on_checkbox_toggled(toggled_on: bool, check_box_name: String):
 	match check_box_name.left(-8):
 		"Fullscreen":
-			if toggled_on:
-				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-			else:
-				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-
+			SettingsManager.fullscreen_enable = toggled_on
+		"SSAO":
+			SettingsManager.ssao_enable = toggled_on
+		"Fog":
+			SettingsManager.fog_enable = toggled_on
 
 func _on_slider_value_changed(value: float, slider_name: String):
 	match slider_name.left(-7):

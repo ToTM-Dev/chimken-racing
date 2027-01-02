@@ -3,10 +3,13 @@ extends Node3D
 @onready var camera_3d: Camera3D = $CameraPivot/Camera3D
 @onready var camera_pivot: Node3D = $CameraPivot
 
+@export var version_label: Label
 @export var animation_player: AnimationPlayer
 @export var buttons: Array[Button] = []
 
 func _ready() -> void:
+	
+	version_label.text = "Version " + ProjectSettings.get_setting("application/config/version")
 	camera_3d.make_current()
 	
 	for button in buttons:

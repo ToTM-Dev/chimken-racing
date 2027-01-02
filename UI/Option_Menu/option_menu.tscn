@@ -278,7 +278,7 @@ layer = 5
 script = ExtResource("1_53b1w")
 animation_player = NodePath("AnimationPlayer")
 buttons = [NodePath("Control/ReturnButton1"), NodePath("Control/ReturnButton2"), NodePath("Control/MainButtons/GraphicsButton"), NodePath("Control/MainButtons/SoundButton"), NodePath("Control/MainButtons/ControlsButton")]
-check_boxes = [NodePath("Control/GraphicsMenu/FullscreenCheckBox")]
+check_boxes = [NodePath("Control/GraphicsMenu/FullscreenCheckBox"), NodePath("Control/GraphicsMenu/SSAOCheckBox"), NodePath("Control/GraphicsMenu/FogCheckBox")]
 sliders = [NodePath("Control/GraphicsMenu/VBoxContainer/3dScalingHSlider")]
 scaling_label = NodePath("Control/GraphicsMenu/VBoxContainer/3dScalingHSlider/Label")
 
@@ -387,7 +387,7 @@ anchor_bottom = 1.0
 offset_left = -89.0
 offset_top = 800.0
 offset_right = 89.0
-offset_bottom = 410.0006
+offset_bottom = 410.0005
 grow_horizontal = 2
 grow_vertical = 2
 focus_neighbor_bottom = NodePath("../ReturnButton2")
@@ -395,7 +395,7 @@ theme_override_constants/separation = 24
 
 [node name="FullscreenCheckBox" type="CheckBox" parent="Control/GraphicsMenu" unique_id=635614250]
 layout_mode = 2
-text = "fullscreen"
+text = "Enable Fullscreen"
 alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="Control/GraphicsMenu/FullscreenCheckBox" unique_id=1197601802]
@@ -406,8 +406,47 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -89.0
-offset_top = -4.0
+offset_top = 14.0
 offset_right = 89.0
+offset_bottom = 18.000004
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SSAOCheckBox" type="CheckBox" parent="Control/GraphicsMenu" unique_id=1723486467]
+layout_mode = 2
+text = "Enable SSAO"
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Control/GraphicsMenu/SSAOCheckBox" unique_id=1724143882]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -89.0
+offset_top = 14.0
+offset_right = 89.0
+offset_bottom = 18.000004
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FogCheckBox" type="CheckBox" parent="Control/GraphicsMenu" unique_id=1207587275]
+layout_mode = 2
+text = "Enable Fog"
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Control/GraphicsMenu/FogCheckBox" unique_id=150350394]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -89.0
+offset_top = 14.0
+offset_right = 89.0
+offset_bottom = 18.000004
 grow_horizontal = 2
 grow_vertical = 0
 

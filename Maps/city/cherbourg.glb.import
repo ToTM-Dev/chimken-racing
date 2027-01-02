@@ -3,19 +3,22 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c0d7jlyr2wl2k"
-path="res://.godot/imported/fence.glb-2a79fc66f7ee6dd9c49a70b5f1231d98.scn"
+uid="uid://diemwvf86nmr6"
+path="res://.godot/imported/cherbourg.glb-9e6f5a639876af8d8c482a756201002d.scn"
 
 [deps]
 
-source_file="res://playground element/Check/fence.glb"
-dest_files=["res://.godot/imported/fence.glb-2a79fc66f7ee6dd9c49a70b5f1231d98.scn"]
+source_file="res://Maps/city/cherbourg.glb"
+dest_files=["res://.godot/imported/cherbourg.glb-9e6f5a639876af8d8c482a756201002d.scn"]
 
 [params]
 
 nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -37,27 +40,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:Cube_001": {
-"generate/physics": true
-},
-"PATH:Cube_002": {
-"generate/physics": true
-},
-"PATH:Cube_003": {
-"generate/physics": true
-},
-"PATH:Cube_004": {
-"generate/physics": true
-},
-"PATH:Cube_005": {
-"generate/physics": true
-},
-"PATH:Cube_006": {
-"generate/physics": true
-}
-}
-}
+_subresources={}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

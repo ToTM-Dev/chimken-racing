@@ -7,6 +7,8 @@ signal menu_closed
 @export var animation_player: AnimationPlayer
 @export var buttons: Array[Button]
 
+var option_menu : OptionMenu = null
+
 func _ready() -> void:
 	SignalBus.hide_ui.emit()
 	await animation_player.animation_finished
@@ -19,7 +21,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("quit") and get_children().size() == 0:
+	if event.is_action_pressed("quit") and option_menu == null:
 		_quit()
 
 
@@ -27,7 +29,6 @@ func _on_button_pressed(_button_name: String) -> void:
 	match  _button_name:
 		"ResumeButton":
 			_quit()
-			SignalBus.show_ui.emit()
 		"MainMenuButton":
 			SceneLoader.load_scene("res://UI/Main Menu/Main_menu.tscn")
 			menu_closed.emit()
@@ -35,7 +36,7 @@ func _on_button_pressed(_button_name: String) -> void:
 		"OptionButton":
 			animation_player.play_backwards("button_in_out")
 			await animation_player.animation_finished
-			var option_menu:= OptionMenu.new_instance()
+			option_menu = OptionMenu.new_instance()
 			add_child(option_menu)
 			await option_menu.menu_closed
 			animation_player.play("button_in_out")
@@ -47,6 +48,7 @@ func _quit() -> void:
 	animation_player.play_backwards("transition")
 	await animation_player.animation_finished
 	menu_closed.emit()
+	SignalBus.show_ui.emit()
 	queue_free()
 
 static func new_instance() -> PauseMenu:

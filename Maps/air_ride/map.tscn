@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://vhu6n2e00phr"]
+
+[ext_resource type="Texture2D" uid="uid://cgfkq7nmcpmr" path="res://assets/Skys/DaySkyHDRI063B_1K_TONEMAPPED.jpg" id="1_etv15"]
+[ext_resource type="PackedScene" uid="uid://ck6iwjhs0rhgq" path="res://Maps/air_ride/santa's_place_map.glb" id="3_3icn8"]
+[ext_resource type="PackedScene" uid="uid://ccdj0g26mu5re" path="res://playground element/Booster/booster.tscn" id="3_8wj57"]
+[ext_resource type="PackedScene" uid="uid://dx48cqa6xdrw3" path="res://playground element/Check/Circle_check.tscn" id="5_15d3o"]
+[ext_resource type="PackedScene" uid="uid://bnt84ut1m1rf1" path="res://playground element/Check/Check_manager.tscn" id="9_qaemr"]
+[ext_resource type="PackedScene" uid="uid://djlxojx64bs13" path="res://Cars/Delorean/car.tscn" id="12_a2eie"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rtqlw"]
+sky_cover = ExtResource("1_etv15")
+ground_bottom_color = Color(0.20608106, 0.4175913, 0.16878164, 1)
+ground_horizon_color = Color(0.41386926, 0.62506866, 0.53452516, 1)
+
+[sub_resource type="Sky" id="Sky_rnapq"]
+sky_material = SubResource("ProceduralSkyMaterial_rtqlw")
+
+[sub_resource type="Environment" id="Environment_1p2cn"]
+background_mode = 2
+sky = SubResource("Sky_rnapq")
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.5076358, 0.56689477, 0.5370183, 1)
+fog_density = 0.6317
+fog_sky_affect = 0.404
+fog_height = -15.0
+fog_height_density = 0.2119
+fog_depth_curve = 2.0705302
+fog_depth_begin = 116.0
+fog_depth_end = 380.9
+volumetric_fog_density = 0.005
+adjustment_saturation = 1.17
+
+[node name="Map" type="Node3D" unique_id=1606657876]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1750325627]
+transform = Transform3D(0.030628324, -0.8967381, 0.44150048, 0.20424399, 0.43800262, 0.8754645, -0.9784407, 0.06335983, 0.19656867, 0, 0, 0)
+light_color = Color(1, 0.8000001, 0, 1)
+light_bake_mode = 1
+shadow_enabled = true
+shadow_reverse_cull_face = true
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.115
+directional_shadow_split_3 = 1.0
+directional_shadow_max_distance = 233.1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1105086544]
+environment = SubResource("Environment_1p2cn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1873587678]
+
+[node name="santa\'s_place_map" parent="." unique_id=324004568 instance=ExtResource("3_3icn8")]
+metadata/_edit_lock_ = true
+
+[node name="Boosters" type="Node3D" parent="." unique_id=1173780086]
+
+[node name="Booster" parent="Boosters" unique_id=762408219 instance=ExtResource("3_8wj57")]
+transform = Transform3D(2.1255653, 0.059458952, -11.810098, 2.937136, 11.620178, 0.58712435, 11.4391985, -2.9946532, 2.0437338, 21.119223, 123.84832, -556.5886)
+
+[node name="Booster2" parent="Boosters" unique_id=1987573614 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-0.357023, 0.6270019, -4.9476666, 3.7252903e-09, 4.9603286, 0.62860644, 4.987237, 0.044885393, -0.35419023, -145.26958, 143.18199, -0.029232597)
+
+[node name="Booster3" parent="Boosters" unique_id=506316265 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-3.2486894, 1.1801859, 3.6129181, 1.2947699, 4.8122077, -0.40770265, -3.573456, 0.67067957, -3.4322875, 336.1715, 78.49658, 86.52051)
+
+[node name="Booster4" parent="Boosters" unique_id=936771361 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-4.3235974, 1.6147723, 1.9232833, 1.4462106, 4.7315903, -0.7214789, -2.0530424, -0.067582384, -4.5585585, 272.07556, 91.20091, 183.95793)
+
+[node name="Booster5" parent="Boosters" unique_id=182946022 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-4.580958, 1.5236325, 1.3012962, 1.4303002, 4.760649, -0.53894913, -1.4032348, -0.12153169, -4.797517, 271.5643, 94.653435, 270.60742)
+
+[node name="Booster6" parent="Boosters" unique_id=1622462167 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-7.8318324, 0.60258484, 9.071897, 5.113354, 10.192429, 3.7373812, -7.51771, 6.304862, -6.908885, 334.679, 52.35, -214.465)
+
+[node name="Booster7" parent="Boosters" unique_id=2116151441 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-8.896143, 3.4145, -7.293822, 4.2999654, 11.203138, 5.5312773e-07, 6.809474, -2.613598, -9.528913, 98.812805, 30.534887, 419.43616)
+
+[node name="Booster8" parent="Boosters" unique_id=145497284 instance=ExtResource("3_8wj57")]
+transform = Transform3D(2.1983545, 0.49390352, 14.829808, 4.37323, 14.3041935, -1.1246808, -14.178929, 4.488442, 1.9523822, -69.64598, 95.36586, 830.73456)
+
+[node name="Booster9" parent="Boosters" unique_id=1100385482 instance=ExtResource("3_8wj57")]
+transform = Transform3D(3.7220619, 0.1492765, 11.407189, 2.9784439, 11.570099, -1.1232474, -11.012498, 3.179706, 3.5516672, -275.22336, 106.34278, 618.5193)
+
+[node name="Booster10" parent="Boosters" unique_id=1863067658 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-1.6782255, -0.06859196, -11.881873, -3.7856035, 11.377579, 0.46900743, 11.262892, 3.8139288, -1.6128166, -309.41507, 159.94835, 467.36627)
+
+[node name="Booster11" parent="Boosters" unique_id=1868052298 instance=ExtResource("3_8wj57")]
+transform = Transform3D(8.637435, -4.193375, -2.7946968, 4.1656833, 9.062248, -0.7230069, 2.8358073, -0.53968984, 9.574286, -208.96906, 36.928123, 184.18146)
+
+[node name="CheckManager" parent="." unique_id=371302849 instance=ExtResource("9_qaemr")]
+
+[node name="Check" parent="CheckManager" unique_id=1818336553 instance=ExtResource("5_15d3o")]
+transform = Transform3D(0.3490055, 0, 2.4755192, 0, 2.5, 0, -2.4755192, 0, 0.3490055, -188.05855, 155.12625, 151.65771)
+
+[node name="Check2" parent="CheckManager" unique_id=1914307552 instance=ExtResource("5_15d3o")]
+transform = Transform3D(1.2956085, 0, 0.2525843, 0, 1.32, 0, -0.2525843, 0, 1.2956085, 476.0815, 106.921875, -105.61177)
+
+[node name="Check3" parent="CheckManager" unique_id=1119904663 instance=ExtResource("5_15d3o")]
+transform = Transform3D(0.08499979, 0, -2.2984288, 0, 2.3, 0, 2.2984288, 0, 0.08499979, -12.758049, 117.96164, 440.1911)
+
+[node name="Check4" parent="CheckManager" unique_id=596191135 instance=ExtResource("5_15d3o")]
+transform = Transform3D(2.7620783, 0, 1.170864, 0, 3, 0, -1.170864, 0, 2.7620783, -181.66872, 75.25841, -135.59627)
+
+[node name="Check5" parent="CheckManager" unique_id=1270251887 instance=ExtResource("5_15d3o")]
+transform = Transform3D(1.6837404, 0, 0.63641053, 0, 1.8, 0, -0.63641053, 0, 1.6837404, 377.27014, 97.30548, -416.9097)
+
+[node name="Check6" parent="CheckManager" unique_id=1664465099 instance=ExtResource("5_15d3o")]
+transform = Transform3D(2.662426, 0, -1.3825653, 0, 3, 0, 1.3825653, 0, 2.662426, 53.150208, 36.21097, 230.39365)
+
+[node name="Check7" parent="CheckManager" unique_id=89050472 instance=ExtResource("5_15d3o")]
+transform = Transform3D(0.41171965, 0, -3.9787545, 0, 4, 0, 3.9787545, 0, 0.41171965, 6.057872, 104.22425, 832.7703)
+
+[node name="Check8" parent="CheckManager" unique_id=292906813 instance=ExtResource("5_15d3o")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -130.94366, 154.42017, 354.4793)
+
+[node name="Booster" parent="CheckManager" unique_id=485015795 instance=ExtResource("3_8wj57")]
+transform = Transform3D(-11.294507, 4.571676, 4.5314355, 4.8775883, 12.050276, -1.1629078e-07, -4.200388, 1.7001903, -12.184667, 137.95149, 21.352142, 74.35998)
+
+[node name="Car" parent="." unique_id=1687239258 instance=ExtResource("12_a2eie")]
+transform = Transform3D(-0.39635673, 0, 0.91809654, 0, 1, 0, -0.91809654, 0, -0.39635673, -53.896397, 156.83904, 135.38072)
+tire_max_turn_degrees = 2.0

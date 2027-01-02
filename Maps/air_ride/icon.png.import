@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8ni6aos128x0"
-path.s3tc="res://.godot/imported/map_Room.png-f3bcc0081eff502fee261a5b91355f6d.s3tc.ctex"
+uid="uid://cxph5wgmn8whl"
+path="res://.godot/imported/icon.png-ccb9667f3f95c9ea58703f6fa0e8189f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "99221607cd6e905488c2d90e1b1a9473"
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://Maps/bac_à _jouets/map_Room.png"
-dest_files=["res://.godot/imported/map_Room.png-f3bcc0081eff502fee261a5b91355f6d.s3tc.ctex"]
+source_file="res://Maps/air_ride/icon.png"
+dest_files=["res://.godot/imported/icon.png-ccb9667f3f95c9ea58703f6fa0e8189f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -28,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -44,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1
